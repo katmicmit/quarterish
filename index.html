@@ -927,8 +927,12 @@ html{scroll-padding-top:60px}
 <textarea rows="2" value="{{ form.note }}" onChange="{{ setNote }}" style="font: inherit; font-weight: 400; font-size: 16px; color: #1E1C1A; background: #FFFFFF; border: 1px solid #8F8676; border-radius: 2px; padding: 6px 10px; min-height: 40px; width: 100%; box-sizing: border-box; resize: vertical"></textarea>
 <sc-if value="{{ noNote }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-weight: 400; font-size: 14px; color: #8A332B">Tell us a little about what you think.</span></sc-if></label>
 </div>
-<button type="button" onClick="{{ send }}" style="margin-top: 12px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; padding: 11px 20px; min-height: 44px; border-radius: 2px; border: 1px solid #1E1C1A; background: #1E1C1A; color: #FAF8F5">Write the email</button>
-<p style="margin: 8px 0 0; font-size: 13px; color: #6B645A">Opens your email app with this filled in. Or write to <a href="{{ mailLink }}">{{ contactEmail }}</a>.</p>
+<label style="display: flex; flex-direction: column; gap: 3px; margin-top: 10px; font-size: 14px; font-weight: 600">Your email, only if you'd like a reply
+<input type="email" autocomplete="email" value="{{ form.from }}" onChange="{{ setFrom }}" style="font: inherit; font-weight: 400; font-size: 16px; color: #1E1C1A; background: #FFFFFF; border: 1px solid #8F8676; border-radius: 2px; padding: 6px 10px; min-height: 40px; width: 100%; box-sizing: border-box">
+<sc-if value="{{ badFrom }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-weight: 400; font-size: 14px; color: #8A332B">That doesn't look like an email address. Check it, or leave it blank.</span></sc-if></label>
+<button type="button" onClick="{{ send }}" aria-disabled="{{ sending }}" style="margin-top: 12px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; padding: 11px 20px; min-height: 44px; border-radius: 2px; border: 1px solid #1E1C1A; background: #1E1C1A; color: #FAF8F5">{{ sendWord }}</button>
+<sc-if value="{{ sendFailed }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 8px 0 0; font-size: 14px; color: #8A332B">That didn't go through. Your note is still here, so please try again in a minute.</p></sc-if>
+<p style="margin: 8px 0 0; font-size: 13px; color: #6B645A">Your note is private. We only use your email to reply.</p>
 </div>
 </sc-if>
 <sc-if value="{{ noContact }}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0; font-size: 15px; color: #4A453E">Our inbox for foal news and corrections opens soon. Please check back.</p></sc-if>
@@ -1429,18 +1433,18 @@ day: fmt(u.on).replace(/, \d+$/, ''), text: u.text, ranch: u.src.ranch, breeder:
 linkLabel: u.src.linkText + ' from ' + u.src.ranch
 }));
 
-// Contact details. While the email is blank, the page hides the form and says the inbox opens soon.
-const CONTACT_EMAIL = 'removed@example.com';
-const form = { kind: 'Foal news', who: '', link: '', note: '', ...st.form };
+// Notes go to the same Google script as the public list (barn-list.gs), which emails them on. No address appears in the page.
+const form = { kind: 'Foal news', who: '', link: '', note: '', from: '', ...st.form };
 const setField = (k) => (e) => this.setState({ form: { ...form, [k]: e.target.value } });
 const feedback = form.kind === 'Feedback on the site';
+const badFrom = !!form.from.trim() && !/^[^\s@<>,;:"]+@[^\s@<>,;:"]+\.[^\s@<>,;:"]{2,}$/.test(form.from.trim());
 const noWho = !feedback && !form.who.trim();
 const noNote = feedback && !form.note.trim();
 const notLink = !feedback && !!form.link.trim() && !/^(https?:\/\/)?[^\s\/]+\.[^\s]{2,}$/i.test(form.link.trim());
 // The form sits in the bottom corner. Links to it open it, some with the kind of note already picked.
 const openShare = (kind) => (e) => {
 if (e && e.preventDefault) e.preventDefault();
-this.setState({ shareOpen: true, ...(kind ? { sent: false, tried: false, form: { ...form, kind } } : {}) });
+this.setState({ shareOpen: true, ...(kind ? { sent: false, tried: false, sendFailed: false, form: { ...form, kind } } : {}) });
 setTimeout(() => { const el = document.getElementById('share-title'); if (el) el.focus(); }, 60);
 };
 const closeShare = () => {
@@ -1454,15 +1458,17 @@ form, setKind: setField('kind'), aboutHorse: feedback ? 'none' : 'flex', noNote:
 noteLabel: { 'A correction': 'What should we fix?', 'A horse or breeder to follow': 'Why should we follow them?', 'Feedback on the site': 'What do you like, and what would make it better?' }[form.kind] || "What's the news?",
 setWho: setField('who'), setLink: setField('link'), setNote: setField('note'),
 missing: !!st.tried && noWho, badLink: !!st.tried && notLink,
-asking: !!CONTACT_EMAIL && !st.sent, sent: !!CONTACT_EMAIL && !!st.sent, noContact: !CONTACT_EMAIL,
-canWrite: !!CONTACT_EMAIL, contactEmail: CONTACT_EMAIL, mailLink: 'mailto:' + CONTACT_EMAIL,
-thanks: "Your email app should be open with your note ready. Press send there. We read every note, and we check news before anything goes on Foal Watch.",
+setFrom: setField('from'), badFrom: !!st.tried && badFrom,
+asking: !!BARN_LIST && !st.sent, sent: !!st.sent, noContact: !BARN_LIST,
+sending: String(!!st.sending), sendWord: st.sending ? 'Sending…' : 'Send', sendFailed: !!st.sendFailed,
+thanks: 'Thank you, your note is on its way. We read every one, and we check news before anything goes on the page.',
 send: () => {
-if (noWho || noNote || notLink) return this.setState({ tried: true });
-const body = feedback ? form.note.trim() : ['Type: ' + form.kind, 'About: ' + form.who.trim(), 'Link: ' + (form.link.trim() || 'none'), '', form.note.trim()].join('\n');
-const subject = feedback ? 'HorseGirly feedback' : 'Foal Watch: ' + form.who.trim();
-window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-this.setState({ sent: true, tried: false });
+if (st.sending) return;
+if (noWho || noNote || notLink || badFrom) return this.setState({ tried: true });
+this.setState({ sending: true, sendFailed: false });
+askList({ act: 'note', site: pageNow === 'quarterish' ? 'Quarterish' : 'HorseGirly', kind: form.kind, about: feedback ? '' : form.who.trim(), link: feedback ? '' : form.link.trim(), text: form.note.trim(), from: form.from.trim() })
+.then((a) => { if (!a.ok) throw new Error(a.error); this.setState({ sending: false, sent: true, tried: false }); })
+.catch(() => this.setState({ sending: false, sendFailed: true }));
 },
 again: () => this.setState({ sent: false, tried: false, form: {} })
 };
