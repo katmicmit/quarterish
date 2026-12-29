@@ -6,9 +6,9 @@
 <title>Quarterish: The Essential Quarter Horse News Aggregator</title>
 <meta name="description" content="The essential quarter horse news aggregator: show wins, big sales, top sires, foal updates, fantasy foaling league and ranch news, with a link to every source">
 <link rel="canonical" href="https://quarterish.com/">
-<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-<link rel="icon" href="favicon.png?v=4" type="image/png" sizes="96x96">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+<link rel="icon" href="favicon.svg?v=5" type="image/svg+xml">
+<link rel="icon" href="favicon.png?v=5" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quarterish">
 <meta property="og:title" content="Quarterish: The Essential Quarter Horse News Aggregator">
@@ -1370,7 +1370,7 @@ const POSTS = ['ariel', 'erlene', 'buttercup', 'lexy', 'kimberly', 'monica', 'me
 const view = (f) => {
 const s = SIRES[f.sire] || { ss: NF, sd: NF };
 const mare = (f.carrier || '').split(/[ ,]/)[0];
-const v = { id: f.id, dam: f.dam, sire: f.sire || 'sire not found yet', carrier: f.carrier || 'Not stated', ...f.src, linkLabel: f.src.linkText + ' about ' + (f.sire ? f.dam + ' and ' + f.sire : mare + "'s foal") + ' by ' + f.src.ranch, sireFull: both(f.sire), fee: feeOf(f.sire).range ? 'Estimated ' + feeOf(f.sire).range : 'Not found yet', stars: starsOf(f.sire) ? nth(PLACES[f.sire]) + ' in Super Sires 2026' : 'Not found yet', damFull: both(f.dam), ss: both(s.ss), sd: both(s.sd), ds: both(f.ds), dd: both(f.dd), known: !!f.dam, unknown: !f.dam, title: mare + "'s foal", note: (f.note || '') + (f.safe ? ' Safe date: ' + fmt(f.safe) + ', the earliest Katie wants the foal to arrive.' : '') + (POSTS.includes(f.id) ? " The video gives the date. The parents come from Katie's Facebook and Instagram posts." : '') + (f.src === HQH && f.id !== 'hq6' ? ' Listed with AQHA.' : ''), hasNote: true };
+const v = { id: f.id, dam: f.dam, sire: f.sire || 'sire not found yet', carrier: f.carrier || 'Not stated', ...f.src, linkLabel: f.src.linkText + ' about ' + (f.sire ? f.dam + ' and ' + f.sire : mare + "'s foal") + ' by ' + f.src.ranch, sireFull: both(f.sire), fee: feeOf(f.sire).range ? 'Estimated ' + feeOf(f.sire).range : 'Not found yet', stars: starsOf(f.sire) ? nth(PLACES[f.sire]) + ' in Super Sires 2026' : 'Not found yet', damFull: both(f.dam), ss: both(s.ss), sd: both(s.sd), ds: both(f.ds), dd: both(f.dd), known: !!f.dam, unknown: !f.dam, title: mare + "'s foal", note: (f.note || '') + (f.safe ? ' Safe date: ' + fmt(f.safe) + (f.src.ranch === KATIE.ranch ? ', the earliest Katie wants the foal to arrive.' : ', day 320 by the breeder\'s count.') : '') + (POSTS.includes(f.id) ? " The video gives the date. The parents come from Katie's Facebook and Instagram posts." : '') + (f.src === HQH && f.id !== 'hq6' ? ' Listed with AQHA.' : ''), hasNote: true };
 const short = (iso) => fmt(iso).replace(/, \d+$/, '');
 v.when = f.born || f.due || '';
 const month = (ym) => new Date(+ym.slice(0, 4), +ym.slice(5) - 1, 1).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
