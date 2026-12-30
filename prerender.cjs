@@ -23,7 +23,8 @@ const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
     root.querySelectorAll('[data-dc-tpl]').forEach((e) => e.removeAttribute('data-dc-tpl'));
     root.querySelectorAll('[data-broken]').forEach((e) => { e.removeAttribute('data-broken'); e.removeAttribute('aria-disabled'); e.removeAttribute('aria-label'); });
     // Video players load only on the live page.
-    root.querySelectorAll('iframe').forEach((e) => e.remove());
+    root.querySelectorAll('iframe, #bee > *').forEach((e) => e.remove());
+    root.querySelectorAll('[data-old]').forEach((e) => e.removeAttribute('data-old'));
     root.querySelectorAll('.fav[id]').forEach((e) => e.removeAttribute('id'));
     return root.innerHTML;
   });
