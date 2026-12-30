@@ -94,6 +94,7 @@ html{scroll-padding-top:60px}
 .mitem{font:inherit;font-size:15px;text-align:left;color:#1E1C1A;background:transparent;border:0;padding:10px 0;min-height:44px;cursor:pointer}.mitem:hover{color:#8A4322;text-decoration:underline;text-underline-offset:3px}
 @media (min-width: 960px) and (max-width: 1199px){.strip{gap:0 8px}.mname{font-size:14px}.mchev{width:26px}}
 @media (min-width:600px) and (max-width:899px){.qpage .strip{padding-right:36px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 64px),transparent)}}
+.moreranch{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:16px;padding:12px 16px;background:#F4F0E8;border-radius:4px}.moreranch p{flex:1 1 320px;margin:0;font-size:14px;line-height:1.5;color:#4A453E;text-wrap:pretty}.moreranch b{color:#1E1C1A;font-weight:600}.moreranch button{flex-shrink:0;font:inherit;font-size:15px;cursor:pointer;min-height:44px;padding:9px 14px;border:1px solid #8F8676;border-radius:2px;background:#FFFFFF;color:#1E1C1A}.moreranch button:hover{background:#FAF8F5;border-color:#1E1C1A}@media (min-width:1500px){.moreranch p{font-size:13px}.moreranch button{font-size:13px;min-height:36px;padding:6px 12px}}
 @media print{.bar{position:static}}
 .bsub{display:none}
 .banner{display:block;width:100%;height:clamp(56px,7.2vw,100px);object-fit:cover;object-position:50% 48%}
@@ -297,6 +298,7 @@ html{scroll-padding-top:60px}
 .mitem{font:inherit;font-size:15px;text-align:left;color:#1E1C1A;background:transparent;border:0;padding:10px 0;min-height:44px;cursor:pointer}.mitem:hover{color:#8A4322;text-decoration:underline;text-underline-offset:3px}
 @media (min-width: 960px) and (max-width: 1199px){.strip{gap:0 8px}.mname{font-size:14px}.mchev{width:26px}}
 @media (min-width:600px) and (max-width:899px){.qpage .strip{padding-right:36px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 64px),transparent)}}
+.moreranch{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:16px;padding:12px 16px;background:#F4F0E8;border-radius:4px}.moreranch p{flex:1 1 320px;margin:0;font-size:14px;line-height:1.5;color:#4A453E;text-wrap:pretty}.moreranch b{color:#1E1C1A;font-weight:600}.moreranch button{flex-shrink:0;font:inherit;font-size:15px;cursor:pointer;min-height:44px;padding:9px 14px;border:1px solid #8F8676;border-radius:2px;background:#FFFFFF;color:#1E1C1A}.moreranch button:hover{background:#FAF8F5;border-color:#1E1C1A}@media (min-width:1500px){.moreranch p{font-size:13px}.moreranch button{font-size:13px;min-height:36px;padding:6px 12px}}
 @media print{.bar{position:static}}
 .bsub{display:none}
 .banner{display:block;width:100%;height:clamp(56px,7.2vw,100px);object-fit:cover;object-position:50% 48%}
@@ -717,6 +719,7 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 </div>
 </sc-if>
 </div>
+<div id="more-ranches" class="moreranch"><p><b>Know a ranch we should follow?</b> We're looking for breeders who have foals on the way, post about them online, and would love more eyes on their babies. Tell us who they are and where to find them.</p><button type="button" onClick="{{ shareTip }}">Tell us about a ranch</button></div>
 </div>
 </sc-if>
 </div>
@@ -1212,10 +1215,10 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 <option value="A horse or breeder to follow">A horse or breeder to follow</option>
 <option value="Feedback on the site">Feedback on the site</option>
 </select></label>
-<label style="display: {{ aboutHorse }}; flex-direction: column; gap: 3px; font-size: 14px; font-weight: 600">Ranch, breeder or horse
+<label style="display: {{ aboutHorse }}; flex-direction: column; gap: 3px; font-size: 14px; font-weight: 600">{{ whoLabel }}
 <input type="text" value="{{ form.who }}" onChange="{{ setWho }}" aria-invalid="{{ missing }}" style="font: inherit; font-weight: 400; font-size: 16px; color: #1E1C1A; background: #FFFFFF; border: 1px solid #8F8676; border-radius: 2px; padding: 6px 10px; min-height: 40px; width: 100%; box-sizing: border-box">
 <sc-if value="{{ missing }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-weight: 400; font-size: 14px; color: #8A332B">Tell us which ranch, breeder or horse this is about.</span></sc-if></label>
-<label style="display: {{ aboutHorse }}; flex-direction: column; gap: 3px; font-size: 14px; font-weight: 600; ">Link to the public post, if there is one
+<label style="display: {{ aboutHorse }}; flex-direction: column; gap: 3px; font-size: 14px; font-weight: 600; ">{{ linkLabel }}
 <input type="url" value="{{ form.link }}" onChange="{{ setLink }}" style="font: inherit; font-weight: 400; font-size: 16px; color: #1E1C1A; background: #FFFFFF; border: 1px solid #8F8676; border-radius: 2px; padding: 6px 10px; min-height: 40px; width: 100%; box-sizing: border-box">
 <sc-if value="{{ badLink }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-weight: 400; font-size: 14px; color: #8A332B">That doesn't look like a web link. Paste the full address, or leave it blank.</span></sc-if></label>
 <label style="display: flex; flex-direction: column; gap: 3px; font-size: 14px; font-weight: 600; ">{{ noteLabel }}
@@ -1787,7 +1790,7 @@ const feedback = form.kind === 'Feedback on the site';
 const badFrom = !!form.from.trim() && !/^[^\s@<>,;:"]+@[^\s@<>,;:"]+\.[^\s@<>,;:"]{2,}$/.test(form.from.trim());
 const noWho = !feedback && !form.who.trim();
 const noNote = feedback && !form.note.trim();
-const notLink = !feedback && !!form.link.trim() && !/^(https?:\/\/)?[^\s\/]+\.[^\s]{2,}$/i.test(form.link.trim());
+const notLink = !feedback && !!form.link.trim() && !(form.kind === 'A horse or breeder to follow' && /^@[\w.\-]{2,}/.test(form.link.trim())) && !/^(https?:\/\/)?[^\s\/]+\.[^\s]{2,}$/i.test(form.link.trim());
 // The form sits in the bottom corner. Links to it open it, some with the kind of note already picked.
 const openShare = (kind) => (e) => {
 if (e && e.preventDefault) e.preventDefault();
@@ -1798,8 +1801,9 @@ const closeShare = () => {
 this.setState({ shareOpen: false, sent: false, tried: false, ...(st.sent ? { form: {} } : {}) });
 setTimeout(() => { const el = document.getElementById('share-open'); if (el) el.focus({ preventScroll: true }); }, 60);
 };
+const tip = form.kind === 'A horse or breeder to follow';
 const share = {
-shareShown: !!st.shareOpen, shareClosed: !st.shareOpen, shareOpenUp: openShare(), shareFix: openShare('A correction'), shareIdea: openShare('Feedback on the site'),
+shareShown: !!st.shareOpen, shareClosed: !st.shareOpen, shareOpenUp: openShare(), shareFix: openShare('A correction'), shareIdea: openShare('Feedback on the site'), shareTip: openShare('A horse or breeder to follow'), whoLabel: tip ? 'Ranch, breeder or horse name' : 'Ranch, breeder or horse', linkLabel: tip ? 'Their website or social page' : 'Link to the public post, if there is one',
 shareClose: closeShare, shareKey: (e) => { if (e.key === 'Escape') closeShare(); },
 form, setKind: setField('kind'), aboutHorse: feedback ? 'none' : 'flex', noNote: !!st.tried && noNote,
 noteLabel: { 'A correction': 'What should we fix?', 'A horse or breeder to follow': 'Why should we follow them?', 'Feedback on the site': 'What do you like, and what would make it better?' }[form.kind] || "What's the news?",
@@ -1808,7 +1812,7 @@ missing: !!st.tried && noWho, badLink: !!st.tried && notLink,
 setFrom: setField('from'), badFrom: !!st.tried && badFrom,
 asking: !!BARN_LIST && !st.sent, sent: !!st.sent, noContact: !BARN_LIST,
 sending: String(!!st.sending), sendWord: st.sending ? 'Sending…' : 'Send', sendFailed: !!st.sendFailed,
-thanks: 'Thank you, your note is on its way. We read every one, and we check news before anything goes on the page.',
+thanks: tip ? 'Thank you! We read every note, and we\'ll take a look at them.' : 'Thank you, your note is on its way. We read every one, and we check news before anything goes on the page.',
 send: () => {
 if (st.sending) return;
 if (noWho || noNote || notLink || badFrom) return this.setState({ tried: true });
