@@ -95,7 +95,17 @@ html{scroll-padding-top:60px}
 @media (min-width: 960px) and (max-width: 1199px){.strip{gap:0 8px}.mname{font-size:14px}.mchev{width:26px}}
 @media (min-width:600px) and (max-width:899px){.qpage .strip{padding-right:36px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 64px),transparent)}}
 .moreranch{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:16px;padding:12px 16px;background:#F4F0E8;border-radius:4px}.moreranch p{flex:1 1 320px;margin:0;font-size:14px;line-height:1.5;color:#4A453E;text-wrap:pretty}.moreranch b{color:#1E1C1A;font-weight:600}.moreranch button{flex-shrink:0;font:inherit;font-size:15px;cursor:pointer;min-height:44px;padding:9px 14px;border:1px solid #8F8676;border-radius:2px;background:#FFFFFF;color:#1E1C1A}.moreranch button:hover{background:#FAF8F5;border-color:#1E1C1A}@media (min-width:1500px){.moreranch p{font-size:13px}.moreranch button{font-size:13px;min-height:36px;padding:6px 12px}}
-@media print{.bar{position:static}}
+.play{display:grid;gap:12px 40px;padding:14px 18px 12px;background:#FFFFFF;border:1px solid #D8D3C8;border-radius:4px}
+.play h2{margin:0 0 2px;font-size:16px;font-weight:600;line-height:1.4}.play p,.playline p{margin:0;font-size:15px;line-height:1.45;color:#4A453E;text-wrap:pretty}
+.playsteps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}.playsteps li{counter-increment:s;font-size:14px;line-height:1.35;color:#4A453E}.playsteps li::before{content:counter(s);display:block;font:500 20px/1.2 Newsreader,Georgia,serif;color:#9A4252}.playsteps b{font-weight:600;color:#1E1C1A}
+.playline>b{font-size:14px;font-weight:600}.playline p{font-size:13px;color:#6B645A}
+.moments{list-style:none;margin:8px 0 6px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.moments li{position:relative;padding:0 2px;font-size:13px;line-height:1.25;text-align:center;color:#1E1C1A}.moments li+li::before{content:'';position:absolute;top:6px;right:50%;width:100%;border-top:2px solid #D8D3C8}.moments i{position:relative;z-index:1;display:block;width:14px;height:14px;box-sizing:border-box;margin:0 auto 5px;border:1.5px solid #1E1C1A;border-radius:50%}
+.playline.alone{max-width:560px;margin:0 0 22px}
+@media (min-width:760px){.play{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.playtell,.playsteps{grid-column:1}.playline:not(.alone){grid-column:2;grid-row:1/3;align-self:center}}
+@media (min-width:1500px){.play h2{font-size:14px}.play p{font-size:14px}.playsteps li,.playline>b{font-size:13px}.playline p{font-size:12px}}
+.pickbar{position:fixed;left:50%;bottom:16px;z-index:14;transform:translateX(-50%);box-sizing:border-box;display:flex;align-items:center;gap:8px 18px;padding:8px 10px 8px 18px;border:1px solid #1E1C1A;border-radius:6px;box-shadow:0 4px 18px rgba(30,28,26,.2);font-size:15px;line-height:1.3;white-space:nowrap}.pickbar b{font-weight:600}.pickbar a{padding:10px 8px;font-weight:600;color:#1E1C1A}.pickbar a.go{padding:11px 16px;border-radius:3px;background:#1E1C1A;color:#FAF8F5;text-decoration:none}
+@media (max-width:799px){.pickbar{left:0;right:0;bottom:0;transform:none;justify-content:space-between;min-height:62px;padding:8px 14px calc(8px + env(safe-area-inset-bottom)) 20px;border-width:1px 0 0;border-radius:0;white-space:normal}.pickbar a{flex-shrink:0}body:has(.pickbar) .corner{bottom:78px}body:has(.pickbar){padding-bottom:70px}}
+@media print{.bar{position:static}.pickbar{display:none}}
 .bsub{display:none}
 .banner{display:block;width:100%;height:clamp(56px,7.2vw,100px);object-fit:cover;object-position:50% 48%}
 .lead{margin-top:24px;border-top:1px solid #1E1C1A}.lead>section{min-width:0;padding:12px 0 16px}#news{border-top:1px solid #1E1C1A}
@@ -299,7 +309,17 @@ html{scroll-padding-top:60px}
 @media (min-width: 960px) and (max-width: 1199px){.strip{gap:0 8px}.mname{font-size:14px}.mchev{width:26px}}
 @media (min-width:600px) and (max-width:899px){.qpage .strip{padding-right:36px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 64px),transparent)}}
 .moreranch{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:16px;padding:12px 16px;background:#F4F0E8;border-radius:4px}.moreranch p{flex:1 1 320px;margin:0;font-size:14px;line-height:1.5;color:#4A453E;text-wrap:pretty}.moreranch b{color:#1E1C1A;font-weight:600}.moreranch button{flex-shrink:0;font:inherit;font-size:15px;cursor:pointer;min-height:44px;padding:9px 14px;border:1px solid #8F8676;border-radius:2px;background:#FFFFFF;color:#1E1C1A}.moreranch button:hover{background:#FAF8F5;border-color:#1E1C1A}@media (min-width:1500px){.moreranch p{font-size:13px}.moreranch button{font-size:13px;min-height:36px;padding:6px 12px}}
-@media print{.bar{position:static}}
+.play{display:grid;gap:12px 40px;padding:14px 18px 12px;background:#FFFFFF;border:1px solid #D8D3C8;border-radius:4px}
+.play h2{margin:0 0 2px;font-size:16px;font-weight:600;line-height:1.4}.play p,.playline p{margin:0;font-size:15px;line-height:1.45;color:#4A453E;text-wrap:pretty}
+.playsteps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}.playsteps li{counter-increment:s;font-size:14px;line-height:1.35;color:#4A453E}.playsteps li::before{content:counter(s);display:block;font:500 20px/1.2 Newsreader,Georgia,serif;color:#9A4252}.playsteps b{font-weight:600;color:#1E1C1A}
+.playline>b{font-size:14px;font-weight:600}.playline p{font-size:13px;color:#6B645A}
+.moments{list-style:none;margin:8px 0 6px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.moments li{position:relative;padding:0 2px;font-size:13px;line-height:1.25;text-align:center;color:#1E1C1A}.moments li+li::before{content:'';position:absolute;top:6px;right:50%;width:100%;border-top:2px solid #D8D3C8}.moments i{position:relative;z-index:1;display:block;width:14px;height:14px;box-sizing:border-box;margin:0 auto 5px;border:1.5px solid #1E1C1A;border-radius:50%}
+.playline.alone{max-width:560px;margin:0 0 22px}
+@media (min-width:760px){.play{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.playtell,.playsteps{grid-column:1}.playline:not(.alone){grid-column:2;grid-row:1/3;align-self:center}}
+@media (min-width:1500px){.play h2{font-size:14px}.play p{font-size:14px}.playsteps li,.playline>b{font-size:13px}.playline p{font-size:12px}}
+.pickbar{position:fixed;left:50%;bottom:16px;z-index:14;transform:translateX(-50%);box-sizing:border-box;display:flex;align-items:center;gap:8px 18px;padding:8px 10px 8px 18px;border:1px solid #1E1C1A;border-radius:6px;box-shadow:0 4px 18px rgba(30,28,26,.2);font-size:15px;line-height:1.3;white-space:nowrap}.pickbar b{font-weight:600}.pickbar a{padding:10px 8px;font-weight:600;color:#1E1C1A}.pickbar a.go{padding:11px 16px;border-radius:3px;background:#1E1C1A;color:#FAF8F5;text-decoration:none}
+@media (max-width:799px){.pickbar{left:0;right:0;bottom:0;transform:none;justify-content:space-between;min-height:62px;padding:8px 14px calc(8px + env(safe-area-inset-bottom)) 20px;border-width:1px 0 0;border-radius:0;white-space:normal}.pickbar a{flex-shrink:0}body:has(.pickbar) .corner{bottom:78px}body:has(.pickbar){padding-bottom:70px}}
+@media print{.bar{position:static}.pickbar{display:none}}
 .bsub{display:none}
 .banner{display:block;width:100%;height:clamp(56px,7.2vw,100px);object-fit:cover;object-position:50% 48%}
 .lead{margin-top:24px;border-top:1px solid #1E1C1A}.lead>section{min-width:0;padding:12px 0 16px}#news{border-top:1px solid #1E1C1A}
@@ -527,7 +547,7 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 
 <section id="board" style="display: flex; flex-direction: column; gap: 16px; margin-top: 24px; border-top: 1px solid #1E1C1A; padding-top: 16px">
 <div style="display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between">
-<div style="min-width: 0"><div class="kick">Foal Watch 2027</div><h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.2">Foals arriving</h2><sc-if value="{{ tabNow }}" hint-placeholder-val="{{ true }}"><p style="margin: 4px 0 0; font-size: 15px; color: #4A453E">Open a ranch and star five foals to build your fantasy stable.</p></sc-if></div>
+<div style="min-width: 0"><div class="kick">Foal Watch 2027</div><h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.2">Foals arriving</h2></div>
 <sc-if value="{{ tabNow }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 12px 28px">
 <label style="display: flex; align-items: center; gap: 10px; font-size: 15px; color: #6B645A">Show
 <select value="{{ filter }}" onChange="{{ setFilter }}" style="font: inherit; font-size: 15px; color: #1E1C1A; background: #FFFFFF; border: 1px solid #8F8676; border-radius: 2px; padding: 9px 12px; min-height: 44px; max-width: 100%">
@@ -544,6 +564,13 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 </select></label>
 </div></sc-if>
 </div>
+<sc-if value="{{ tabNow }}" hint-placeholder-val="{{ true }}"><section class="play" aria-labelledby="play-title">
+<div class="playtell"><h2 id="play-title">Build your fantasy stable</h2>
+<p>Pick five foals before they're born. Then follow along as they arrive, get their names, find their homes, start training and walk into their first show.</p></div>
+<ol class="playsteps"><li><b>Open a ranch</b> to see its foals.</li><li><b>Star five foals</b> you like.</li><li><b>Save your stable</b> with a nickname. No email.</li></ol>
+<div class="playline"><b>The big moments</b><ol class="moments" aria-label="The big moments we follow"><sc-for list="{{ moments }}" as="m" hint-placeholder-count="5"><li><i style="background: {{ m.tint }}"></i>{{ m.word }}</li></sc-for></ol><p>We add each one when the breeder announces it.</p></div>
+</section>
+</sc-if>
 <div class="tabs"><div role="group" aria-label="What to show" style="display: contents">
 <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button type="button" class="tab" onClick="{{ t.go }}" aria-pressed="{{ t.on }}">{{ t.name }} <span style="font-weight: 400">({{ t.count }})</span></button></sc-for>
 </div><div id="names"></div>
@@ -919,7 +946,8 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 <section id="barns" aria-labelledby="barns-title">
 <div class="kick">Quarter horse fantasy league</div>
 <h1 id="barns-title" style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 28px; line-height: 1.2">{{ stable.title }}</h1>
-<p style="margin: 6px 0 24px; font-size: 16px; color: #4A453E">{{ stable.intro }}</p>
+<p style="margin: 6px 0 14px; font-size: 16px; color: #4A453E">{{ stable.intro }}</p>
+<div class="playline alone"><b>The big moments</b><ol class="moments" aria-label="The big moments we follow"><sc-for list="{{ moments }}" as="m" hint-placeholder-count="5"><li><i style="background: {{ m.tint }}"></i>{{ m.word }}</li></sc-for></ol><p>We add each one when the breeder announces it.</p></div>
 <p class="early"><b>New and still growing.</b> You’re part of our early adopter crowd. <button type="button" class="tours" onClick="{{ shareIdea }}">Tell us your ideas</button> and help us make it great.</p>
 <sc-if value="{{ stable.onMine }}" hint-placeholder-val="{{ true }}">
 <div class="barns">
@@ -954,13 +982,13 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 <sc-for list="{{ states }}" as="t" hint-placeholder-count="3"><option value="{{ t }}">{{ t }}</option></sc-for>
 </select></label>
 </div>
-<p id="barn-hint" style="margin: 6px 0 14px; font-size: 14px; color: #6B645A">Just a made-up nickname and your state. No email, no sign-up, and please don't use your real name.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{ mine.share }}" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; min-height: 44px; padding: 9px 16px; border: 1px solid #1E1C1A; border-radius: 2px; background: #1E1C1A; color: #FAF8F5">{{ mine.shareLabel }}</button><sc-if value="{{ listOn }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ mine.enter }}" aria-disabled="{{ mine.busy }}" style="font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; min-height: 44px; padding: 9px 16px; border: 1px solid #8F8676; border-radius: 2px; background: #FFFFFF; color: #1E1C1A">{{ mine.enterLabel }}</button></sc-if></div>
+<p id="barn-hint" style="margin: 6px 0 14px; font-size: 14px; color: #6B645A">Just a made-up nickname and your state. No email, no sign-up, and please don't use your real name.<sc-if value="{{ listOn }}" hint-placeholder-val="{{ false }}"> Saved stables go on the shared list, where everyone can see them.</sc-if></p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><sc-if value="{{ listOn }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ mine.enter }}" aria-disabled="{{ mine.busy }}" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; min-height: 44px; padding: 9px 16px; border: 1px solid #1E1C1A; border-radius: 2px; background: #1E1C1A; color: #FAF8F5">{{ mine.enterLabel }}</button></sc-if><button type="button" onClick="{{ mine.share }}" style="font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; min-height: 44px; padding: 9px 16px; border: 1px solid #8F8676; border-radius: 2px; background: #FFFFFF; color: #1E1C1A">{{ mine.shareLabel }}</button></div>
 <p role="status" style="margin: 10px 0 0; min-height: 21px; font-size: 14px; color: {{ mine.sayColor }}">{{ mine.say }}</p>
 <sc-if value="{{ mine.linkShown }}" hint-placeholder-val="{{ false }}"><label style="display: block; margin-top: 6px; font-size: 14px; color: #6B645A">Your link<input type="text" id="barn-link" readonly value="{{ mine.link }}" style="font: inherit; font-weight: 400; font-size: 16px; color: #1E1C1A; background: #FFFFFF; border: 1px solid #8F8676; border-radius: 2px; padding: 8px 10px; min-height: 44px; width: 100%; box-sizing: border-box; font-size: 14px"></label></sc-if>
 </div>
 </sc-if>
-<sc-if value="{{ mine.code }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 14px; background: #F4F0E8; padding: 12px 14px; font-size: 14px; color: #4A453E">Your secret stable code<div id="barn-code" style="margin: 2px 0; font-size: 20px; font-weight: 600; letter-spacing: .04em; color: #1E1C1A">{{ mine.code }}</div>Saved in this browser. Take a screenshot so you can open your stable on another phone or computer.</div></sc-if>
+<sc-if value="{{ mine.code }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 14px; background: #F4F0E8; padding: 12px 14px; font-size: 14px; color: #4A453E"><b>Keep this code.</b> It's the only way to open your stable on another phone or computer.<div id="barn-code" style="margin: 2px 0; font-size: 20px; font-weight: 600; letter-spacing: .04em; color: #1E1C1A">{{ mine.code }}</div>Take a screenshot now. This browser remembers it too.</div></sc-if>
 <sc-if value="{{ unlock.shown }}" hint-placeholder-val="{{ false }}">
 <div style="margin-top: 14px; border-top: 1px solid #DDD6C8; padding-top: 6px">
 <button type="button" class="mitem" onClick="{{ unlock.toggle }}" aria-expanded="{{ unlock.open }}" style="text-decoration: underline; text-decoration-color: #B9AF9D; text-underline-offset: 3px">Already have a stable code?</button>
@@ -972,7 +1000,7 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 </div></sc-if>
 </div>
 </sc-if>
-<sc-if value="{{ listOn }}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 0; font-size: 13px; color: #6B645A">When you join the list, we save your nickname, state and picks, and everyone can see them. To remove your stable, <a href="#share" onClick="{{ shareOpenUp }}">send us a note</a>.</p></sc-if>
+<sc-if value="{{ listOn }}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 0; font-size: 13px; color: #6B645A">We save your nickname, state and picks, nothing else. To remove your stable, <a href="#share" onClick="{{ shareOpenUp }}">send us a note</a>.</p></sc-if>
 </section>
 <sc-if value="{{ hasSaved }}" hint-placeholder-val="{{ false }}"><section id="saved" aria-label="Also saved" style="min-width: 0; display: grid; gap: 20px">
 <sc-for list="{{ savedGroups }}" as="g" hint-placeholder-count="0"><div><h2 style="margin: 0 0 6px; font-size: 14px; font-weight: 600; color: #4A453E">{{ g.title }}</h2>
@@ -1200,6 +1228,7 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 </div>
 </footer>
 
+<sc-if value="{{ bar.shown }}" hint-placeholder-val="{{ false }}"><div class="pickbar" role="status" style="background: {{ bar.tint }}"><span><b>{{ bar.big }}</b> {{ bar.small }}</span><sc-if value="{{ bar.link }}" hint-placeholder-val="{{ true }}"><a href="{{ stable.mineHref }}" onClick="{{ stable.mine }}" class="{{ bar.look }}">{{ bar.link }}</a></sc-if></div></sc-if>
 <div id="share" class="corner">
 <sc-if value="{{ shareClosed }}" hint-placeholder-val="{{ true }}"><button type="button" id="share-open" onClick="{{ shareOpenUp }}" aria-expanded="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; padding: 10px 18px; min-height: 44px; border-radius: 22px; border: 1px solid #1E1C1A; background: #1E1C1A; color: #FAF8F5; box-shadow: 0 2px 10px rgba(30,28,26,.22)">Send us a note</button></sc-if>
 <sc-if value="{{ shareShown }}" hint-placeholder-val="{{ false }}"><section class="note" aria-labelledby="share-title" onKeyDown="{{ shareKey }}">
@@ -1298,7 +1327,7 @@ label: (group === 'Foals' ? 'Draft into My Fantasy Stable: ' : 'Save for later: 
 tap: () => {
 const next = { ...followed, [id]: !on };
 try { localStorage.setItem(FAV_KEY, JSON.stringify(next)); } catch (e) {}
-this.setState({ followed: next });
+this.setState({ followed: next, lastStar: on ? '' : group });
 },
 // Opens whatever the item is folded inside, then scrolls to it.
 go: () => {
@@ -1712,7 +1741,7 @@ setTimeout(() => window.scrollTo(0, 0), 60);
 };
 const stable = { onMine: !onShared, onShared, mine: openStable('mine'), shared: openStable('shared'), mineHref: hrefOf('stables'), sharedHref: hrefOf('stables') + (live ? '#shared' : ''),
 title: onShared ? 'Shared selections' : 'My fantasy foal selections',
-intro: onShared ? 'To join: star up to five foals, go to your selections, then add a nickname and your state.' : 'Star up to five foals, then share them with just a nickname and your state.' };
+intro: onShared ? 'To join: star up to five foals, then save your stable with a nickname and your state.' : 'Star up to five foals, then save your stable with a made-up nickname and your state.' };
 // The ranch chooser sits under the list, so a choice opens the ranch and scrolls up to it once it has unfolded.
 const goTo = (id, change) => {
 clearTimeout(this.menuTimer);
@@ -1998,6 +2027,14 @@ fetch(BARN_LIST).then((res) => res.json()).then((data) => this.setState({ barnRo
 // A barn just saved here goes on top right away, in place of its older entry.
 const barnRows = [...(st.sentBarn ? [st.sentBarn] : []), ...(st.barnRows || []).filter((b) => !st.sentBarn || ![st.sentBarn.name, st.sentBarn.was].some((n) => nameKey(n) === nameKey(b.name)))];
 const taken = (name) => nameKey(name) !== nameKey(me.code ? me.listed : '') && barnRows.some((b) => nameKey(b.name) === nameKey(name));
+// A bar at the bottom of the homepage counts the stars and leads on to saving. It goes away once these picks are saved.
+const nPicks = drafted.length, savedPicks = !!me.code && (me.ids === undefined || me.ids === drafted.map((v) => v.id).join('.'));
+const ranchOnly = !nPicks && st.lastStar === 'Ranches';
+const bar = { shown: pageNow === 'home' && !st.shareOpen && (ranchOnly || (nPicks > 0 && !savedPicks)), tint: nPicks === MOST_PICKS ? '#F5D977' : '#FFFFFF',
+big: ranchOnly ? 'Ranch saved.' : nPicks > MOST_PICKS ? nPicks + ' foals starred.' : nPicks === MOST_PICKS ? "That's five!" : nPicks + ' of ' + MOST_PICKS + ' foals picked.',
+small: ranchOnly ? 'To play, open it and star its foals.' : nPicks > MOST_PICKS ? 'The league takes ' + MOST_PICKS + ', so remove ' + (nPicks - MOST_PICKS) + '.' : nPicks === MOST_PICKS ? 'Now add a nickname.' : '',
+link: ranchOnly ? '' : nPicks === MOST_PICKS ? (me.code ? 'Update my stable' : 'Save my stable') : 'See my picks', look: nPicks === MOST_PICKS ? 'go' : '' };
+const moments = [['Born', '#F5D977'], ['Named', '#BFD8C6'], ['Kept or sold', '#F1C09B'], ['In training', '#A9CBD8'], ['First show', '#E3A9B4']].map(([word, tint]) => ({ word, tint }));
 // Offers a free nickname: first with the state, then with a number.
 const freeName = () => {
 const ends = [SHORT[STATES.indexOf(me.state)], 2, 3, 4, 5, 6, 7, 8, 9].filter(Boolean);
@@ -2012,7 +2049,7 @@ const failed = () => say(barnError(''), { barnBad: true, barnBusy: false });
 const shownStables = st.shownStables || 24;
 // The two choices under My Fantasy Stable are two views of the /stables page: my own picks, and everyone's at /stables#shared.
 const barns = {
-listOn, states: STATES,
+bar, moments, listOn, states: STATES,
 guest: { shown: guestPicks.length > 0, name: guestName, sub: (STATES.includes(visit.get('s')) ? visit.get('s') + ' · ' : '') + plural(guestPicks.length, 'foal'), picks: guestPicks.map(foalLine),
 takeLabel: have ? 'These are in my stable' : 'Copy these picks to my stable',
 take: () => {
@@ -2035,11 +2072,12 @@ if (drafted.length > MOST_PICKS) return say('The list takes ' + MOST_PICKS + ' f
 const ids = drafted.map((v) => v.id);
 say('Saving your stable.', { barnBusy: true });
 askList({ act: 'save', name: myName, state: me.state, ids, code: me.code || undefined }).then((back) => {
-if (back.ok) return say(me.code ? 'Your stable is updated.' : "You're on the list!", { barnBusy: false, me: keepMe({ name: myName, code: back.code || me.code, listed: myName }), sentBarn: { name: myName, state: me.state, ids, was: me.listed || myName } });
+if (back.ok && !me.code) setTimeout(() => { const box = document.getElementById('barn-code'); if (box) box.scrollIntoView({ block: 'center' }); }, 150);
+if (back.ok) return say(me.code ? 'Your stable is updated.' : "Saved! You're in the league. Your code is below.", { barnBusy: false, me: keepMe({ name: myName, code: back.code || me.code, listed: myName, ids: ids.join('.') }), sentBarn: { name: myName, state: me.state, ids, was: me.listed || myName } });
 say(barnError(back.error), { barnBad: true, barnBusy: false, ...(back.error === 'gone' ? { me: keepMe({ code: '', listed: '' }) } : {}) });
 }).catch(failed);
 },
-enterLabel: me.code ? 'Update my stable' : 'Add my stable to the list', busy: !!st.barnBusy,
+enterLabel: me.code ? 'Update my stable' : 'Save my stable', busy: !!st.barnBusy,
 code: listOn ? me.code : '', hello: listOn && me.code ? 'Welcome back, ' + me.listed : '',
 fresh: () => {
 if (!window.confirm('Leave this stable on this device? It stays on the list. To open it again you need this code: ' + me.code)) return;
