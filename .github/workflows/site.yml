@@ -37,7 +37,7 @@ jobs:
           git commit -m "Update broken links"
           git push
       - name: Collect the website files
-        run: mkdir _site && cp *.html support.js links.js broken-links.json robots.txt sitemap.xml favicon.svg favicon.png apple-touch-icon.png preview-quarterish.png quarterish-banner.jpg _site/
+        run: mkdir _site && cp *.html support.js links.js broken-links.json robots.txt sitemap.xml favicon.svg favicon.png apple-touch-icon.png preview-quarterish.png quarterish-banner.jpg signature.png _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
