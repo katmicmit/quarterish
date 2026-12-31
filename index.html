@@ -137,6 +137,8 @@ html{scroll-padding-top:60px}
 .qnews .qstory p,.qnews .qlead>p{max-width:min(65ch,650px)}.qnews .tlinks{gap:8px}.qnews .qlead h2{font-size:25px;line-height:1.15}@media (min-width:600px) and (max-width:1499px){.qnews .qstory .thead{font-size:20px}.qnews .qlead>p:not(.qtalk){font-size:16px}}@media (max-width:599px){.qnews .qstory .thead{font-size:18px;line-height:1.25}.qnews .tlinks{font-size:13px}.qnews .qlead>p{font-size:16px}}
 .qnews .qmark{background:none;padding:0;margin:0}.qnews :is(.qstory,.qlead):has(.qmark){position:relative}.qnews :is(.qstory,.qlead):has(.qmark)::before{content:"";position:absolute;left:-12px;top:18px;bottom:20px;width:3px;border-radius:2px;background:#E3B23C}
 .qnews .qblue .qstory:first-child:has(.qmark)::before{top:3px}.qnews .qtwo .qstory:has(.qmark)::before{left:0;top:0;bottom:0;border-radius:4px 0 0 4px}
+.duo{max-width:var(--page,1440px);box-sizing:border-box;margin:0 auto;padding:32px clamp(20px,3.4vw,48px);display:grid;gap:32px;font-size:14px;line-height:1.45;color:#4A453E}.duo section{min-width:0}.duo h2{color:#1E1C1A}.dg{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:16px 32px}.dg h3{margin:0 0 3px;font-size:14px;font-weight:600;color:#1E1C1A}.dg ul{list-style:none;margin:0;padding:0}.dg ul li{padding:3px 0}.dg ul span{color:#6B645A;font-size:.93em}.dg p,.dmore{margin:0}.dmore{margin-top:14px;color:#6B645A}
+@media (min-width:600px){.dg{grid-template-columns:1fr 1fr}}@media (min-width:1000px){.duo{grid-template-columns:1fr 1fr;gap:0}.duo #learn{padding-right:36px}.duo #embryo{padding-left:36px;border-left:1px solid #D8D3C8}}@media (min-width:1500px){.duo,.dg h3{font-size:13px}}
 /* footer */
 .hill{display:block;width:100%;height:clamp(56px,8vw,124px);margin-bottom:-1px}.hpage footer{border-top:0 !important;background:#DDE3D0 !important}.hpage footer>div{padding-top:10px !important;padding-bottom:40px !important;gap:22px 56px !important;color:#46423A}
 .smap{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:16px 40px;font-size:12px;line-height:1.35}.smap h2,.fsay h2{margin:0 0 4px;padding:0;border:0;font-family:inherit;font-size:12px;font-weight:600;color:#1E1C1A}.smap ul{list-style:none;margin:0;padding:0}.smap a{display:inline-block;padding:3px 0;color:#46423A;text-decoration:none}.smap a:hover{color:#1E1C1A;text-decoration:underline;text-underline-offset:3px}
@@ -223,7 +225,7 @@ html{scroll-padding-top:60px}
 .hpage .tonews{font-size:13.5px}.hpage .mname,.hpage .mseek{font-size:14px}.hpage .q{width:32px;height:32px;margin:0}
 .hpage [style*="min-height: 44px"],.hpage .qgo{min-height:34px !important;padding-top:5px !important;padding-bottom:5px !important}
 .hpage [style*="padding: 12px 0"]{padding-top:7px !important;padding-bottom:7px !important}.hpage [style*="padding: 14px 0px 14px 18px"],.hpage [style*="padding: 14px 0 14px 18px"]{padding-top:9px !important;padding-bottom:9px !important}
-.hpage #learn,.hpage #embryo{padding-top:32px !important;padding-bottom:32px !important}
+
 .smenu a{font-size:13.5px;padding:8px 16px}.mitem{font-size:13.5px;min-height:34px;padding:6px 0}.seekin input{font-size:13.5px;height:32px}.hit{padding:6px 18px}
 .qpage .bar [style*="font-size: 30px"]{font-size:22px !important}
 .qpage .bar [style*="font-size: 28px"]{font-size:21px !important}
@@ -367,6 +369,8 @@ html{scroll-padding-top:60px}
 .qnews .qstory p,.qnews .qlead>p{max-width:min(65ch,650px)}.qnews .tlinks{gap:8px}.qnews .qlead h2{font-size:25px;line-height:1.15}@media (min-width:600px) and (max-width:1499px){.qnews .qstory .thead{font-size:20px}.qnews .qlead>p:not(.qtalk){font-size:16px}}@media (max-width:599px){.qnews .qstory .thead{font-size:18px;line-height:1.25}.qnews .tlinks{font-size:13px}.qnews .qlead>p{font-size:16px}}
 .qnews .qmark{background:none;padding:0;margin:0}.qnews :is(.qstory,.qlead):has(.qmark){position:relative}.qnews :is(.qstory,.qlead):has(.qmark)::before{content:"";position:absolute;left:-12px;top:18px;bottom:20px;width:3px;border-radius:2px;background:#E3B23C}
 .qnews .qblue .qstory:first-child:has(.qmark)::before{top:3px}.qnews .qtwo .qstory:has(.qmark)::before{left:0;top:0;bottom:0;border-radius:4px 0 0 4px}
+.duo{max-width:var(--page,1440px);box-sizing:border-box;margin:0 auto;padding:32px clamp(20px,3.4vw,48px);display:grid;gap:32px;font-size:14px;line-height:1.45;color:#4A453E}.duo section{min-width:0}.duo h2{color:#1E1C1A}.dg{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:16px 32px}.dg h3{margin:0 0 3px;font-size:14px;font-weight:600;color:#1E1C1A}.dg ul{list-style:none;margin:0;padding:0}.dg ul li{padding:3px 0}.dg ul span{color:#6B645A;font-size:.93em}.dg p,.dmore{margin:0}.dmore{margin-top:14px;color:#6B645A}
+@media (min-width:600px){.dg{grid-template-columns:1fr 1fr}}@media (min-width:1000px){.duo{grid-template-columns:1fr 1fr;gap:0}.duo #learn{padding-right:36px}.duo #embryo{padding-left:36px;border-left:1px solid #D8D3C8}}@media (min-width:1500px){.duo,.dg h3{font-size:13px}}
 /* footer */
 .hill{display:block;width:100%;height:clamp(56px,8vw,124px);margin-bottom:-1px}.hpage footer{border-top:0 !important;background:#DDE3D0 !important}.hpage footer>div{padding-top:10px !important;padding-bottom:40px !important;gap:22px 56px !important;color:#46423A}
 .smap{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:16px 40px;font-size:12px;line-height:1.35}.smap h2,.fsay h2{margin:0 0 4px;padding:0;border:0;font-family:inherit;font-size:12px;font-weight:600;color:#1E1C1A}.smap ul{list-style:none;margin:0;padding:0}.smap a{display:inline-block;padding:3px 0;color:#46423A;text-decoration:none}.smap a:hover{color:#1E1C1A;text-decoration:underline;text-underline-offset:3px}
@@ -453,7 +457,7 @@ html{scroll-padding-top:60px}
 .hpage .tonews{font-size:13.5px}.hpage .mname,.hpage .mseek{font-size:14px}.hpage .q{width:32px;height:32px;margin:0}
 .hpage [style*="min-height: 44px"],.hpage .qgo{min-height:34px !important;padding-top:5px !important;padding-bottom:5px !important}
 .hpage [style*="padding: 12px 0"]{padding-top:7px !important;padding-bottom:7px !important}.hpage [style*="padding: 14px 0px 14px 18px"],.hpage [style*="padding: 14px 0 14px 18px"]{padding-top:9px !important;padding-bottom:9px !important}
-.hpage #learn,.hpage #embryo{padding-top:32px !important;padding-bottom:32px !important}
+
 .smenu a{font-size:13.5px;padding:8px 16px}.mitem{font-size:13.5px;min-height:34px;padding:6px 0}.seekin input{font-size:13.5px;height:32px}.hit{padding:6px 18px}
 .qpage .bar [style*="font-size: 30px"]{font-size:22px !important}
 .qpage .bar [style*="font-size: 28px"]{font-size:21px !important}
@@ -875,52 +879,44 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 
 <div>
 <div class="rule"><hr></div>
-<section id="learn" style="max-width: var(--page,1440px); box-sizing: border-box; margin: 0 auto; padding: 48px clamp(20px, 3.4vw, 48px)">
-<div style="min-width: 0"><div class="kick">New here?</div><h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.2">Learn more about quarter horses</h2></div>
-<p style="margin: 6px 0 20px; font-size: 15px; color: #6B645A">Good places to start, from breed registries, universities, sport associations and Wikipedia.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 28px 40px">
-<div>
-<h3 id="learn-the-breed" style="margin: 0 0 10px; font-weight: 600; font-size: 16px">The breed</h3>
-<div style="border-top: 1px solid #D8D3C8; padding: 6px 0 12px"><div id="{{ learn.l0.id }}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><a href="https://www.aqha.com/history-and-facts" target="_blank" rel="noopener" style="display: inline-block; padding: 6px 0; font-size: 15px">History and facts&nbsp;↗</a></div><div style="font-size: 14px; color: #6B645A">AQHA</div><div style="font-size: 14px; color: #4A453E">How the breed began and what makes it special.</div></div>
-<div style="border-top: 1px solid #D8D3C8; padding: 6px 0 12px"><div id="{{ learn.l1.id }}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><a href="https://en.wikipedia.org/wiki/American_Quarter_Horse" target="_blank" rel="noopener" style="display: inline-block; padding: 6px 0; font-size: 15px">American Quarter Horse&nbsp;↗</a></div><div style="font-size: 14px; color: #6B645A">Wikipedia</div><div style="font-size: 14px; color: #4A453E">A full overview: history, build, colors and health.</div></div>
-<div style="border-top: 1px solid #D8D3C8; padding: 6px 0 12px"><div id="{{ learn.l2.id }}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><a href="https://www.aqha.com/museum" target="_blank" rel="noopener" style="display: inline-block; padding: 6px 0; font-size: 15px">Hall of Fame and Museum&nbsp;↗</a></div><div style="font-size: 14px; color: #6B645A">AQHA</div><div style="font-size: 14px; color: #4A453E">In Amarillo, Texas. Call before you visit, since some areas may be closed for renovation.</div></div>
-</div>
-<div>
-<h3 id="learn-registries-and-records" style="margin: 0 0 10px; font-weight: 600; font-size: 16px">Registries and records</h3>
-<div style="border-top: 1px solid #D8D3C8; padding: 6px 0 12px"><div id="{{ learn.l3.id }}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><a href="https://www.aqha.com/about-aqha-overview" target="_blank" rel="noopener" style="display: inline-block; padding: 6px 0; font-size: 15px">American Quarter Horse Association&nbsp;↗</a></div><div style="font-size: 14px; color: #6B645A">AQHA</div><div style="font-size: 14px; color: #4A453E">The official quarter horse registry.</div></div>
-<div style="border-top: 1px solid #D8D3C8; padding: 6px 0 12px"><div id="{{ learn.l4.id }}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><a href="https://apha.com/registration/the-breed/" target="_blank" rel="noopener" style="display: inline-block; padding: 6px 0; font-size: 15px">American Paint Horse Association&nbsp;↗</a></div><div style="font-size: 14px; color: #6B645A">APHA</div><div style="font-size: 14px; color: #4A453E">The paint horse registry, with a guide to coat patterns.</div></div>
-<div style="border-top: 1px solid #D8D3C8; padding: 6px 0 12px"><div id="{{ learn.l5.id }}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><a href="https://quarterhorseresource.com/home" target="_blank" rel="noopener" style="display: inline-block; padding: 6px 0; font-size: 15px">Quarter Horse Resource&nbsp;↗</a></div><div style="font-size: 14px; color: #6B645A">AQHA records</div><div style="font-size: 14px; color: #4A453E">Look up a registered horse and see its family tree for free.</div></div>
-</div>
-<div>
-<h3 id="learn-foals-and-color" style="margin: 0 0 10px; font-weight: 600; font-size: 16px">Foals and color</h3>
-<div style="border-top: 1px solid #D8D3C8; padding: 6px 0 12px"><div id="{{ learn.l6.id }}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><a href="https://extension.psu.edu/foaling-season-tips-for-delivery" target="_blank" rel="noopener" style="display: inline-block; padding: 6px 0; font-size: 15px">Tips for delivery&nbsp;↗</a></div><div style="font-size: 14px; color: #6B645A">Penn State Extension</div><div style="font-size: 14px; color: #4A453E">Signs a mare is close, and what happens during birth.</div></div>
-<div style="border-top: 1px solid #D8D3C8; padding: 6px 0 12px"><div id="{{ learn.l7.id }}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><a href="https://extension.okstate.edu/fact-sheets/foaling-management-and-care-of-the-nursing-foal.html" target="_blank" rel="noopener" style="display: inline-block; padding: 6px 0; font-size: 15px">Caring for a nursing foal&nbsp;↗</a></div><div style="font-size: 14px; color: #6B645A">Oklahoma State Extension</div><div style="font-size: 14px; color: #4A453E">From the last days of pregnancy to the newborn foal.</div></div>
-<div style="border-top: 1px solid #D8D3C8; padding: 6px 0 12px"><div id="{{ learn.l8.id }}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><a href="https://vgl.ucdavis.edu/resources/horse-coat-color" target="_blank" rel="noopener" style="display: inline-block; padding: 6px 0; font-size: 15px">Coat color genetics&nbsp;↗</a></div><div style="font-size: 14px; color: #6B645A">UC Davis</div><div style="font-size: 14px; color: #4A453E">Why a foal turns out bay, chestnut, palomino or dun.</div></div>
-</div>
-<div>
-<h3 id="learn-the-sports" style="margin: 0 0 10px; font-weight: 600; font-size: 16px">The sports</h3>
-<div style="border-top: 1px solid #D8D3C8; padding: 6px 0 12px"><div id="{{ learn.l9.id }}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><a href="https://nrha.com/about" target="_blank" rel="noopener" style="display: inline-block; padding: 6px 0; font-size: 15px">Reining&nbsp;↗</a></div><div style="font-size: 14px; color: #6B645A">National Reining Horse Association</div><div style="font-size: 14px; color: #4A453E">Set patterns with spins and sliding stops.</div></div>
-<div style="border-top: 1px solid #D8D3C8; padding: 6px 0 12px"><div id="{{ learn.l10.id }}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><a href="https://nchacutting.com/about-us" target="_blank" rel="noopener" style="display: inline-block; padding: 6px 0; font-size: 15px">Cutting&nbsp;↗</a></div><div style="font-size: 14px; color: #6B645A">National Cutting Horse Association</div><div style="font-size: 14px; color: #4A453E">Horse and rider separate one cow from the herd.</div></div>
-<div style="border-top: 1px solid #D8D3C8; padding: 6px 0 12px"><div id="{{ learn.l11.id }}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><a href="https://www.aqha.com/-/showing-western-pleasure-the-basics" target="_blank" rel="noopener" style="display: inline-block; padding: 6px 0; font-size: 15px">Western pleasure&nbsp;↗</a></div><div style="font-size: 14px; color: #6B645A">American Quarter Horse Association</div><div style="font-size: 14px; color: #4A453E">Smooth, relaxed gaits at a walk, jog and lope.</div></div>
-</div>
+<div class="duo">
+<section id="learn">
+<div class="kick">New here?</div><h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.2">Learn more about quarter horses</h2>
+<div class="dg">
+<div><h3 id="learn-the-breed">The breed</h3><ul>
+<li id="{{ learn.l0.id }}"><a href="https://www.aqha.com/history-and-facts" title="How the breed began and what makes it special." target="_blank" rel="noopener">History and facts&nbsp;↗</a> <span>AQHA</span></li>
+<li id="{{ learn.l1.id }}"><a href="https://en.wikipedia.org/wiki/American_Quarter_Horse" title="A full overview: history, build, colors and health." target="_blank" rel="noopener">American Quarter Horse&nbsp;↗</a> <span>Wikipedia</span></li>
+<li id="{{ learn.l2.id }}"><a href="https://www.aqha.com/museum" title="In Amarillo, Texas. Call before you visit, since some areas may be closed for renovation." target="_blank" rel="noopener">Hall of Fame and Museum&nbsp;↗</a> <span>AQHA</span></li>
+</ul></div>
+<div><h3 id="learn-registries-and-records">Registries and records</h3><ul>
+<li id="{{ learn.l3.id }}"><a href="https://www.aqha.com/about-aqha-overview" title="The official quarter horse registry." target="_blank" rel="noopener">American Quarter Horse Association&nbsp;↗</a> <span>AQHA</span></li>
+<li id="{{ learn.l4.id }}"><a href="https://apha.com/registration/the-breed/" title="The paint horse registry, with a guide to coat patterns." target="_blank" rel="noopener">American Paint Horse Association&nbsp;↗</a> <span>APHA</span></li>
+<li id="{{ learn.l5.id }}"><a href="https://quarterhorseresource.com/home" title="Look up a registered horse and see its family tree for free." target="_blank" rel="noopener">Quarter Horse Resource&nbsp;↗</a> <span>AQHA records</span></li>
+</ul></div>
+<div><h3 id="learn-foals-and-color">Foals and color</h3><ul>
+<li id="{{ learn.l6.id }}"><a href="https://extension.psu.edu/foaling-season-tips-for-delivery" title="Signs a mare is close, and what happens during birth." target="_blank" rel="noopener">Tips for delivery&nbsp;↗</a> <span>Penn State Extension</span></li>
+<li id="{{ learn.l7.id }}"><a href="https://extension.okstate.edu/fact-sheets/foaling-management-and-care-of-the-nursing-foal.html" title="From the last days of pregnancy to the newborn foal." target="_blank" rel="noopener">Caring for a nursing foal&nbsp;↗</a> <span>Oklahoma State Extension</span></li>
+<li id="{{ learn.l8.id }}"><a href="https://vgl.ucdavis.edu/resources/horse-coat-color" title="Why a foal turns out bay, chestnut, palomino or dun." target="_blank" rel="noopener">Coat color genetics&nbsp;↗</a> <span>UC Davis</span></li>
+</ul></div>
+<div><h3 id="learn-the-sports">The sports</h3><ul>
+<li id="{{ learn.l9.id }}"><a href="https://nrha.com/about" title="Set patterns with spins and sliding stops." target="_blank" rel="noopener">Reining&nbsp;↗</a> <span>National Reining Horse Association</span></li>
+<li id="{{ learn.l10.id }}"><a href="https://nchacutting.com/about-us" title="Horse and rider separate one cow from the herd." target="_blank" rel="noopener">Cutting&nbsp;↗</a> <span>National Cutting Horse Association</span></li>
+<li id="{{ learn.l11.id }}"><a href="https://www.aqha.com/-/showing-western-pleasure-the-basics" title="Smooth, relaxed gaits at a walk, jog and lope." target="_blank" rel="noopener">Western pleasure&nbsp;↗</a> <span>AQHA</span></li>
+</ul></div>
 </div>
 </section>
-</div>
-
-<div>
-<div class="rule"><hr></div>
-<section id="embryo" style="max-width: var(--page,1440px); box-sizing: border-box; margin: 0 auto; padding: 48px clamp(20px, 3.4vw, 48px)">
+<section id="embryo">
 <div class="kick">How it works</div>
-<div id="{{ embryoFav.id }}" style="display: flex; align-items: center; gap: 16px"><h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.2">From egg to embryo to foal</h2></div>
-<p style="margin: 6px 0 20px; font-size: 15px; color: #6B645A">Many foals on this page are carried by a stand-in mom. Embryos make that possible, and they let one mare have more than one foal in a season.</p>
-<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 28px 40px">
-<li style="border-top: 1px solid #D8D3C8; padding-top: 12px"><div style="font-weight: 600; font-size: 16px">1. The egg</div><p style="margin: 4px 0 0; font-size: 15px; color: #4A453E">An egg cell is called an oocyte (OH-uh-site). It comes from the dam, the foal's genetic mother. On its own, it can't become a foal.</p></li>
-<li style="border-top: 1px solid #D8D3C8; padding-top: 12px"><div style="font-weight: 600; font-size: 16px">2. The embryo</div><p style="margin: 4px 0 0; font-size: 15px; color: #4A453E">Once sperm fertilizes the egg, it can grow into an embryo. This happens inside the mare, and a vet collects the embryo about a week later. Or a vet collects the eggs, and a lab injects one sperm into each. That's called ICSI (ICK-see).</p></li>
-<li style="border-top: 1px solid #D8D3C8; padding-top: 12px"><div style="font-weight: 600; font-size: 16px">3. The wait</div><p style="margin: 4px 0 0; font-size: 15px; color: #4A453E">An embryo can go into a mare right away, or be frozen for later. A frozen embryo isn't a pregnancy, so there's no due date yet.</p></li>
-<li style="border-top: 1px solid #D8D3C8; padding-top: 12px"><div style="font-weight: 600; font-size: 16px">4. The foal</div><p style="margin: 4px 0 0; font-size: 15px; color: #4A453E">A vet places the embryo in a recipient mare. It doesn't always take. If it does, she carries the foal for about eleven months. Its genetic parents are still the dam and sire.</p></li>
+<div id="{{ embryoFav.id }}"><h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.2">From egg to embryo to foal</h2></div>
+<ol class="dg">
+<li><h3>1. The egg</h3><p>An egg cell is called an oocyte (OH-uh-site). It comes from the dam, the foal's genetic mother. On its own, it can't become a foal.</p></li>
+<li><h3>2. The embryo</h3><p>Once sperm fertilizes the egg, it can grow into an embryo. This happens inside the mare, and a vet collects the embryo about a week later. Or a vet collects the eggs, and a lab injects one sperm into each. That's called ICSI (ICK-see).</p></li>
+<li><h3>3. The wait</h3><p>An embryo can go into a mare right away, or be frozen for later. A frozen embryo isn't a pregnancy, so there's no due date yet.</p></li>
+<li><h3>4. The foal</h3><p>A vet places the embryo in a recipient mare. It doesn't always take. If it does, she carries the foal for about eleven months. Its genetic parents are still the dam and sire.</p></li>
 </ol>
-<p style="margin: 20px 0 0; font-size: 14px; color: #6B645A">Read more: <a href="https://www.vet.upenn.edu/new-bolton-center/clinical-services/reproduction/embryo-and-oocyte-services/" target="_blank" rel="noopener">Penn Vet on eggs and ICSI ↗</a> &nbsp; <a href="https://www.merckvetmanual.com/management-and-nutrition/embryo-transfer-in-farm-animals/embryo-transfer-in-horses" target="_blank" rel="noopener">Merck Veterinary Manual on embryo transfer ↗</a></p>
+<p class="dmore">Read more: <a href="https://www.vet.upenn.edu/new-bolton-center/clinical-services/reproduction/embryo-and-oocyte-services/" target="_blank" rel="noopener">Penn Vet on eggs and ICSI ↗</a> &nbsp; <a href="https://www.merckvetmanual.com/management-and-nutrition/embryo-transfer-in-farm-animals/embryo-transfer-in-horses" target="_blank" rel="noopener">Merck Veterinary Manual on embryo transfer ↗</a></p>
 </section>
+</div>
 </div>
 
 <div>
