@@ -1,11 +1,11 @@
-// Tests every outside link in index.html and saves the broken ones to broken-links.json.
+// Tests every outside link in the pages and saves the broken ones to broken-links.json.
 // A page that says "not found" counts as broken right away. A site that is down counts after two days in a row.
 // Sites that refuse automated visits (403, 429 and so on) are left alone, because the link usually works for people.
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
 
 const SKIP = /^https?:\/\/(fonts\.|www\.w3\.org|schema\.org|horsegirly\.com|quarterish\.com|www\.youtube-nocookie\.com|i\.ytimg\.com\/vi\/$)/;
 const FILE = 'broken-links.json';
-const html = await readFile('index.html', 'utf8');
+const html = (await Promise.all((await readdir('.')).filter((f) => f.endsWith('.html')).map((f) => readFile(f, 'utf8')))).join('\n');
 const urls = [...new Set([...html.matchAll(/https?:\/\/[^\s"'<>\\`)]+/g)].map((m) => m[0].replace(/&quot;.*$/, '').replace(/&amp;/g, '&')))].filter((u) => !SKIP.test(u));
 
 const old = await readFile(FILE, 'utf8').then(JSON.parse).catch(() => ({}));
