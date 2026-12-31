@@ -661,6 +661,9 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 </section>
 </sc-if>
 <sc-if value="{{ tabNow }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ onlyBar.on }}" hint-placeholder-val="{{ false }}">
+<div id="{{ onlyBar.id }}" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; background: #ECE9E2; padding: 6px 18px; margin-bottom: 4px"><h3 tabindex="-1" style="outline: none; margin: 0; padding: 8px 0; font-weight: 600; font-size: 16px; line-height: 1.4">{{ onlyBar.title }}</h3><button type="button" onClick="{{ onlyBar.clear }}" style="font: inherit; font-size: 14px; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; padding: 0; border: 0; background: transparent">Show all foals</button></div>
+</sc-if>
 <div style="display: flex; flex-direction: column; gap: 14px">
 <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
 <div>
@@ -1773,10 +1776,12 @@ return v;
 };
 
 const all = FOALS.map(view);
+// One horse's foals on their own, opened from a story's red link. Any other choice brings the whole list back.
+const only = st.only || '';
 // Foals without a date always come last.
 const byDate = (a, b) => !a.when || !b.when ? (a.when ? -1 : b.when ? 1 : 0) : (latest ? -1 : 1) * a.when.localeCompare(b.when);
 const rows = all
-.filter((v) => filter === 'All' || v.ranch === filter)
+.filter((v, i) => only ? FOALS[i].sire === only || FOALS[i].dam === only : filter === 'All' || v.ranch === filter)
 .sort(byDate)
 .map((v) => ({
 ...v,
@@ -1801,10 +1806,10 @@ const firstDue = (name) => all.filter((v) => v.ranch === name && v.when && v.sta
 people.sort((a, b) => foalCount(b) - foalCount(a) || firstDue(a).localeCompare(firstDue(b)));
 const groups = [];
 rows.forEach((r) => {
-const key = r.quiet ? QUIET : byDue ? 'All' : r.ranch;
+const key = only ? 'All' : r.quiet ? QUIET : byDue ? 'All' : r.ranch;
 let g = groups.find((x) => x.title === key);
 if (!g) {
-g = r.quiet ? { banded: true, quiet: true, title: key, tint: '#ECE9E2', follow: [], rows: [] }
+g = r.quiet && !only ? { banded: true, quiet: true, title: key, tint: '#ECE9E2', follow: [], rows: [] }
 : byDue ? { title: key, banded: false, follow: [], rows: [] }
 : { banded: true, named: true, title: key, fav: ranchFavs[key], breeder: r.breeder, place: r.place, news: r.news || '', tint: r.tint, follow: r.follow, followWord: r.followWord, rows: [] };
 groups.push(g);
@@ -1846,14 +1851,14 @@ const goTo = (id, change) => {
 clearTimeout(this.menuTimer);
 if (crosses(id)) { location.href = hrefOf(id); return; }
 const moved = turnTo(pageOf(id));
-if (/^(board|ranch-|foal-)/.test(id)) change = { tab: 'now', ...change };
+if (/^(board|ranch-|foal-|foals-of-)/.test(id)) change = { tab: 'now', only: '', ...change };
 this.setState({ ...moved, ...change, pickOpen: false, menu: '', favOpen: false });
 setTimeout(() => {
 if ((pageOf(id) !== 'home' && !/^q-/.test(id)) || id === 'top') return window.scrollTo(0, 0);
 const el = document.getElementById(id);
 if (!el) return;
 el.scrollIntoView({ block: 'start' });
-const target = el.querySelector('button, select');
+const target = el.querySelector("h3[tabindex], button, select");
 if (target) target.focus({ preventScroll: true });
 }, change || moved.page ? 350 : 60);
 };
@@ -2041,7 +2046,7 @@ const due = !next.f.born && next.f.due ? new Date(next.f.due + 'T12:00').toLocal
 const whose = mine[0].f.sire === t.horse ? 'his' : 'her';
 return {
 ours: t.topic ? 'Meet ' + (barnOf(next.f.dam) || next.f.dam) + ', a ' + t.topic + ' on Foal Watch' : 'See ' + whose + ' ' + (mine.length > 1 ? (COUNT[mine.length] || mine.length) + ' foals' + (due ? ', next due ' : '') : 'foal' + (due ? ', due ' : '')) + due,
-go: () => goTo('foal-' + next.f.id, { sort: 'soonest', filter: 'All', opened: { ...opened, ...(next.v.quiet ? { [QUIET]: true } : {}) }, unfolded: { ...unfolded, ...Object.fromEntries(show.map(({ f }) => [f.id, true])) } })
+go: () => show.length > 1 ? goTo('foals-of-' + slug(t.horse), { sort: 'soonest', filter: 'All', only: t.horse, unfolded: {} }) : goTo('foal-' + next.f.id, { sort: 'soonest', filter: 'All', opened: { ...opened, ...(next.v.quiet ? { [QUIET]: true } : {}) }, unfolded: { ...unfolded, ...Object.fromEntries(show.map(({ f }) => [f.id, true])) } })
 };
 };
 // The section menu. A name goes straight to its section. Its arrow, or resting the mouse on it, opens the list under it.
@@ -2250,13 +2255,14 @@ menuBlur: (e) => { if (st.menu && e.relatedTarget && !e.currentTarget.contains(e
 topNews: [quarterish.lead, ...quarterish.side.slice(0, 2)].map((t) => ({ ...t, first: t.links[0], firstLabel: t.links[0].source + ' on ' + t.head })),
 learn: list('Learn more', LEARN, 'learn'), embryoFav: fav('Learn more', 'From egg to embryo to foal', 'embryo'),
 accent, groups, byDue, filter, sort,
-setFilter: (e) => this.setState({ filter: e.target.value, opened: { ...opened, [e.target.value]: true } }),
+onlyBar: { on: !!only, id: 'foals-of-' + slug(only), title: only ? (barnOf(only) || only) + '’s ' + (COUNT[rows.length] || rows.length) + ' foals, soonest first' : '', clear: () => goTo('board', { sort: 'soonest', filter: 'All' }) },
+setFilter: (e) => this.setState({ only: '', filter: e.target.value, opened: { ...opened, [e.target.value]: true } }),
 canOpenAll: !byDue && filter === 'All',
 openAllLabel: allOpen ? 'Close all ranches' : 'Open all ranches',
 openAll: () => goTo('board', { opened: { ...opened, ...Object.fromEntries(people.map((n) => [n, !allOpen])) } }),
-picks: people.map((name) => ({ name, count: plural(rows.filter((r) => !r.quiet && r.ranch === name).length, 'foal'), go: () => goTo('ranch-' + slug(name), { opened: { ...opened, [name]: true } }) })),
+picks: people.map((name) => ({ name, count: plural((only ? all : rows).filter((r) => !r.quiet && r.ranch === name).length, 'foal'), go: () => goTo('ranch-' + slug(name), { opened: { ...opened, [name]: true } }) })),
 pickOpen: !!st.pickOpen, pickToggle, pickClose, pickKey: (e) => { if (e.key === 'Escape' && st.pickOpen) pickClose(); },
-setSort: (e) => this.setState({ sort: e.target.value }),
+setSort: (e) => this.setState({ only: '', sort: e.target.value }),
 studNews: STUD_NEWS.map((n) => ({ ...n, day: fmt(n.on).replace(/, \d+$/, ''), ranch: n.src.ranch, breeder: n.src.breeder, title: n.dam + ' × ' + n.name, fav: fav('Stud news', n.dam + ' × ' + n.name, 'studnews'), barns: 'Barn names: ' + (barnOf(n.dam) || 'not found yet') + ' × ' + (barnOf(n.name) || 'not found yet'), fee: feeOf(n.name).range ? 'Est. fee ' + feeOf(n.name).range.replace(' to ', '–') : 'Stud fee not found',
 links: [...n.links, ...(feeOf(n.name).url ? [['Fee', feeOf(n.name).url]] : [])].map(([word, url]) => ({ word, url, label: word + ' source for ' + n.name })) })),
 crosses: { day: fmt(CROSSES.on).replace(/, \d+$/, ''), ranch: CROSSES.src.ranch, breeder: CROSSES.src.breeder, url: CROSSES.url,
@@ -2353,7 +2359,9 @@ if (live && !this.arrived) {
 this.arrived = true;
 const aim = decodeURIComponent(location.hash.slice(1));
 const foal = FOALS.find((f) => 'foal-' + f.id === aim), ranch = people.find((n) => 'ranch-' + slug(n) === aim);
+const herd = FOALS.flatMap((f) => [f.sire, f.dam]).find((n) => n && 'foals-of-' + slug(n) === aim);
 const open = favs[aim] ? favs[aim].go
+: herd ? () => goTo(aim, { sort: 'soonest', filter: 'All', only: herd, unfolded: {} })
 : foal ? () => goTo(aim, { sort: 'soonest', filter: 'All', opened: { ...opened, [QUIET]: true }, unfolded: { ...unfolded, [foal.id]: true } })
 : ranch ? () => goTo(aim, { sort: 'ranch', filter: 'All', opened: { ...opened, [ranch]: true } })
 : aim === 'studnews' ? () => goTo(aim, { tab: 'future' })
