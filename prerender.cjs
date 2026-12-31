@@ -15,7 +15,17 @@ const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
   await page.waitForFunction(() => document.querySelectorAll('#dc-root h1').length === 1);
   await page.waitForTimeout(500);
   const copy = await page.evaluate(() => {
-    const root = document.getElementById('dc-root').cloneNode(true);
+    const live = document.getElementById('dc-root'), root = live.cloneNode(true);
+    // Where the design separates two pieces of text by layout alone, add a space, so readers that ignore styles don't run the words together.
+    const texts = (r) => { const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), l = []; while (w.nextNode()) l.push(w.currentNode); return l; };
+    const block = (n) => { let e = n.parentElement; while (e !== live && getComputedStyle(e).display === 'inline') e = e.parentElement; return e; };
+    const seen = texts(live), copied = texts(root);
+    for (let i = 1; i < seen.length; i++) {
+      if (seen[i].parentElement.closest('.logo') || !/\S$/.test(seen[i - 1].data) || !/^\S/.test(seen[i].data) || block(seen[i - 1]) === block(seen[i])) continue;
+      let e = copied[i];
+      while (e.parentNode.firstChild === e && !e.parentNode.contains(copied[i - 1])) e = e.parentNode;
+      e.parentNode.insertBefore(document.createTextNode(' '), e);
+    }
     // Countdowns and counts go stale, so leave them to the live page.
     root.querySelectorAll('span').forEach((e) => { if (!e.children.length && /^in (about )?\d+ days?$/.test(e.textContent)) e.textContent = '\u00a0'; });
     const today = root.querySelector('#today');
