@@ -3,6 +3,7 @@
 // A service counts only if it passes a test first: it must flag its own test site and clear a normal one.
 // So a check that failed or never ran is reported as "not checked", never as safe.
 // By hand: node safety.mjs aqha.com nrha.com
+import http2 from 'node:http2';
 import { fileURLToPath } from 'node:url';
 
 const PLAIN = 'https://cloudflare-dns.com/dns-query';
@@ -11,12 +12,24 @@ export const SERVICES = {
   Cloudflare: { url: 'https://security.cloudflare-dns.com/dns-query', test: 'malware.testcategory.com' }
 };
 
+// Quad9 answers only over HTTP/2, which fetch does not use.
+const post = (url, body) => new Promise((done, fail) => {
+  const u = new URL(url), c = http2.connect(u.origin), stop = (e) => { c.destroy(); fail(e); };
+  c.setTimeout(10000, () => stop(new Error('timeout')));
+  c.on('error', stop);
+  const s = c.request({ ':method': 'POST', ':path': u.pathname, 'content-type': 'application/dns-message', accept: 'application/dns-message' }), got = [];
+  let code = 0;
+  s.on('response', (h) => { code = h[':status']; });
+  s.on('data', (d) => got.push(d));
+  s.on('error', stop);
+  s.on('end', () => { c.close(); if (code === 200) done(Buffer.concat(got)); else fail(new Error('HTTP ' + code)); });
+  s.end(body);
+});
+
 // A DNS question for a site's address, and the parts of the answer we need.
 const ask = async (url, host) => {
   const q = Buffer.concat([Buffer.from([0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0]), ...host.split('.').map((l) => Buffer.concat([Buffer.from([l.length]), Buffer.from(l)])), Buffer.from([0, 0, 1, 0, 1])]);
-  const r = await fetch(url, { method: 'POST', body: q, headers: { 'content-type': 'application/dns-message', accept: 'application/dns-message' }, signal: AbortSignal.timeout(10000) });
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  const b = Buffer.from(await r.arrayBuffer()), ips = [];
+  const b = await post(url, q), ips = [];
   if (b.length < 12) throw new Error('short answer');
   const skip = (i) => { while (b[i]) { if (b[i] >= 192) return i + 2; i += b[i] + 1; } return i + 1; };
   let i = skip(12) + 4;
