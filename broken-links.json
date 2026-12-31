@@ -1,4 +1,16 @@
 {
   "broken": [],
-  "down": {}
+  "unsafe": [],
+  "down": {},
+  "safety": {
+    "on": "2026-12-31",
+    "services": {
+      "Quad9": "working",
+      "Cloudflare": "working"
+    },
+    "sites": 73,
+    "flagged": {},
+    "notChecked": []
+  },
+  "insecure": []
 }
