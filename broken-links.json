@@ -1,7 +1,5 @@
 {
-  "broken": [
-    "https://www.suncircuit.com/"
-  ],
+  "broken": [],
   "unsafe": [],
   "down": {
     "https://www.suncircuit.com/": 1,
