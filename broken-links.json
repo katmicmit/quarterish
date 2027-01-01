@@ -1,14 +1,17 @@
 {
   "broken": [],
   "unsafe": [],
-  "down": {},
+  "down": {
+    "https://supersires.org/stallion-service-sale/": 1,
+    "https://quarterhorseresource.com/home": 1
+  },
   "safety": {
-    "on": "2026-12-31",
+    "on": "2027-01-01",
     "services": {
       "Quad9": "working",
       "Cloudflare": "working"
     },
-    "sites": 73,
+    "sites": 72,
     "flagged": {},
     "notChecked": []
   },
