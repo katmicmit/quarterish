@@ -275,11 +275,7 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 </style>
 <style data-look="quarterish">
 /* QUARTERISH ONLY: the menu, category pages and plain white look Kate approved on January 1, 2027. build.py leaves this block out of HorseGirly. */
-.qpage [hidden]{display:none !important}
 .chores{display:flex;gap:0 20px;font-size:13px}.chores a{color:#1E1C1A;text-decoration:none;padding:8px 0}.chores a:hover{text-decoration:underline}
-.qpage .strip>.mi{order:0 !important;flex-shrink:0;display:flex;align-items:center}
-.mname[aria-current=page]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-.mpanel .mitem{display:block;text-decoration:none}.mchev[aria-expanded=true] svg{transform:rotate(180deg)}
 .old{display:block;height:0}.qsec,.qstory,.old,.qnews>section{scroll-margin-top:64px}
 .bandtop{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:4px}.bandtop .qh2 a{text-decoration:none;color:inherit}.bandtop .qh2 a:hover{text-decoration:underline}.seeall{font-size:14px;color:#7A4524;white-space:nowrap;padding:6px 0}
 .band{display:grid;grid-template-columns:minmax(0,1fr);gap:0 36px}.band .qstory:first-child{border-top:0}
@@ -298,9 +294,24 @@ header .mast>div:last-child{flex-wrap:wrap}.mpanel .mitem{box-sizing:border-box}
 
 /* Kate, January 1: no bold on headlines or section titles; search in the menu row; menu lettering close to the Times's (theirs is private, this is its open cousin) */
 .qnews .thead,.qnews .qlead h2,.qnews .qh2,.qnews h1,.qyear b,.qpage .qyear h3,.qpage .qpart,.qpage .qshowtop h2,.qpage .qmail h2,.qpage #q-league-title{font-weight:400 !important}
+
+
+html[data-back] .qwhat{display:none}
+
+/* Kate, January 1, 2:01 PM: page 1,200 px wide, like the Times (1,296 less 48 px of margin on each side). Header, menu, photo, stories and footer all use it. */
+.qpage{--page:1296px}
+/* Show dates keep one line each in the narrower page */
+@media(min-width:1200px){html:not([data-wide]) .qpage .qfront{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}html:not([data-wide]) .qshows li{grid-template-columns:82px minmax(0,1fr) auto;gap:0 10px;font-size:13px}.qshows .qshowcity{font-size:12px}}
+/* On category pages the tagline is a span, not the heading: same spacing as on the front page */.qpage .tagcol .tagline{display:block}
+</style>
+<style data-look="menu">
+/* The menu, the same on both sites (Kate, January 1, 2027). On HorseGirly, build.py changes .qpage to HorseGirly's pages and the brown to its rose. */
+.qpage [hidden]{display:none !important}
+.qpage .strip>.mi{order:0 !important;flex-shrink:0;display:flex;align-items:center}
+.mname[aria-current=page]{color:#8A4322;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#8A4322;text-underline-offset:6px}
+.mpanel .mitem{display:block;text-decoration:none}.mchev[aria-expanded=true] svg{transform:rotate(180deg)}
 .qpage .mname,.qpage .mseek{font:450 16px/1.4 "Libre Franklin","Franklin Gothic Medium",Arial,sans-serif !important;letter-spacing:-.03em;color:#121212}
 .qpage .mseek{display:inline-grid !important;align-items:center}
-
 /* Kate, January 1, 1:39 PM: small, regular weight, never bold, starting at the far left under the logo. One-word names, an arrow on each, thin double line. */
 .qpage .mname,.qpage .mseek{font:400 12.5px/1.4 "Libre Franklin","Franklin Gothic Medium",Arial,sans-serif !important;letter-spacing:-.01em}
 .qpage .mname{padding:13px 0 !important;margin:0 !important}.mchev{width:26px}.mchev svg{width:9px;height:9px}.qpage .mseek{gap:6px}.qpage .mseek svg{width:13px;height:13px}
@@ -309,14 +320,13 @@ header .mast>div:last-child{flex-wrap:wrap}.mpanel .mitem{box-sizing:border-box}
 @media(max-width:899px){.qpage .mname,.qpage .mseek{font-size:15px !important}}
 /* Calendar and Search both stay in view in a narrow Mac window or side panel */
 @media(min-width:600px) and (max-width:799px){.qpage .mname,.qpage .mseek{font-size:12.5px !important}.mchev{width:20px}.qpage .strip{gap:0 6px;padding-right:0;-webkit-mask-image:none;mask-image:none}.qpage .mseek{padding-left:10px}}
-
 /* Kate, January 1, 1:56 PM: small menus. Options line up under the word. The box's top edge sits on the bottom line of the double rule, so it never makes a third line: crisp 1px border, square corners, no shadow. */
 .mpanel{display:block;right:auto;top:100%;width:max-content;min-width:132px;max-width:calc(100vw - 12px);padding:6px 0;border:1px solid #121212;margin-top:-1px;border-radius:0;background:#FFFFFF;box-shadow:none}
 .mpanel .mitem{transition:background-color .15s ease,color .15s ease;font:400 11.5px/18px "Libre Franklin",Arial,sans-serif;letter-spacing:.005em;color:#121212;min-height:0;padding:4px 20px 4px 12px;white-space:nowrap}
 .mpanel .mitem.all{margin-top:6px;margin-bottom:-6px;padding-top:7px;padding-bottom:8px;border-top:1px solid #E2E2E2;color:#8A4F24}
 @media(pointer:coarse),(max-width:599px){.mpanel .mitem{font-size:15px;padding-top:10px;padding-bottom:10px}.mpanel .mitem.all{padding-top:13px}}
 @media(hover:hover){.mpanel .mitem:hover{background:#FAF7F2;color:#8A4F24;text-decoration:none}}.mpanel .mitem:focus-visible{background:#FAF7F2;color:#8A4F24;text-decoration:none;outline:1px solid #8A4F24;outline-offset:-2px}
-.mitem.all span{display:inline-block;transition:transform .15s ease}.mitem.all:is(:hover,:focus-visible) span{transform:translateX(4px)}@media(prefers-reduced-motion:reduce){.mpanel .mitem,.mitem.all span{transition:none}.mitem.all:is(:hover,:focus-visible) span{transform:none}}
+.mitem.all [aria-hidden]{display:inline-block;transition:transform .15s ease}.mitem.all:is(:hover,:focus-visible) [aria-hidden]{transform:translateX(4px)}@media(prefers-reduced-motion:reduce){.mpanel .mitem,.mitem.all [aria-hidden]{transition:none}.mitem.all:is(:hover,:focus-visible) [aria-hidden]{transform:none}}
 #search-panel{top:100%;margin-top:-1px;border:1px solid #121212;border-radius:0;box-shadow:none;background:#FFFFFF}@media(min-width:900px){#search-panel{width:320px}}
 /* Kate, January 1, 2:29 PM: the search box. The word Search turns into Close ✕ in the same spot; both share one place, so the row never moves. A light line under the words darkens with typing, or when someone gets there by keyboard (menu.js sets data-keys). Results match the small menus. */
 .qpage .mseek span{grid-area:1/1;justify-self:end;display:inline-flex;align-items:center;gap:6px}.qpage .mseek .sshut,.qpage .mseek[aria-expanded=true] .sopen{visibility:hidden}.qpage .mseek[aria-expanded=true] .sshut{visibility:visible}.qpage .mseek .sshut{gap:5px}.qpage .mseek .sshut svg{margin-right:-2px}
@@ -326,22 +336,16 @@ header .mast>div:last-child{flex-wrap:wrap}.mpanel .mitem{box-sizing:border-box}
 #search-panel .hit{padding:4px 14px;transition:background-color .15s ease,color .15s ease}.hname,.hsub{display:block;font-weight:400;font-size:12.5px;line-height:18px}.hsub{font-size:11.5px;line-height:16px;color:#6B645A}
 #search-panel .seekin input::-webkit-search-cancel-button{display:none}@media(hover:hover){#search-panel .hit:hover,#search-panel .hit:hover .hsub{background:#FAF7F2;color:#8A4F24}}#search-panel .hit:focus-visible{background:#FAF7F2;color:#8A4F24;outline:1px solid #8A4F24;outline-offset:-2px !important}
 @media(pointer:coarse),(max-width:599px){#search-panel .seekin input{height:40px;font-size:16px}#search-panel .seekin button{height:40px;width:20px}#search-panel .seekin svg{width:16px;height:16px}#search-panel .hit{padding-top:8px;padding-bottom:8px}.hname{font-size:15px;line-height:20px}.hsub,.hsay{font-size:13px;line-height:18px}}
-html[data-back] .qwhat{display:none}
-
-/* Kate, January 1, 2:01 PM: page 1,200 px wide, like the Times (1,296 less 48 px of margin on each side). Header, menu, photo, stories and footer all use it. */
-.qpage{--page:1296px}
-/* Show dates keep one line each in the narrower page */
-@media(min-width:1200px){html:not([data-wide]) .qpage .qfront{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}html:not([data-wide]) .qshows li{grid-template-columns:82px minmax(0,1fr) auto;gap:0 10px;font-size:13px}.qshows .qshowcity{font-size:12px}}
-/* On category pages the tagline is a span, not the heading: same spacing as on the front page */.qpage .tagcol .tagline{display:block}
+.mpanel .mitem{box-sizing:border-box}
 </style>
 <style>x-dc{display:none}</style>
 <style>html[data-gsa] body{padding-top:64px}html[data-gsa]{scroll-padding-top:124px}</style>
-<script id="q-menu">// Quarterish's menu: the small lists under each word. build.py puts this in every Quarterish page. HorseGirly doesn't use it.
+<script id="q-menu">// The menu on both sites: the small lists under each word. build.py puts this in every page.
 (function () {
   var timer, hovered = '', later = function (f, ms) { clearTimeout(timer); timer = setTimeout(f, ms); };
-  var all = function (s) { return [].slice.call(document.querySelectorAll('.qpage ' + s)); };
+  var all = function (s) { return [].slice.call(document.querySelectorAll(s)); };
   var near = function (e, s) { return e && e.closest ? e.closest(s) : null; };
-  var panel = function (id) { return document.querySelector('.qpage #sub-' + id); };
+  var panel = function (id) { return document.querySelector('#sub-' + id); };
   function shut() { clearTimeout(timer); hovered = ''; all('.mpanel').forEach(function (p) { p.hidden = true; }); all('.mchev').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); }); }
   function opened() { return all('.mpanel').filter(function (p) { return !p.hidden; })[0]; }
   function open(mi) {
@@ -353,34 +357,34 @@ html[data-back] .qwhat{display:none}
     mi.querySelector('.mchev').setAttribute('aria-expanded', 'true');
   }
   // The search box closes when someone picks anything else in the menu row. Elsewhere on the page, and Escape, the page itself does it.
-  function searchShut() { var s = document.querySelector('.qpage #search-panel') && document.getElementById('menu-search'); if (s) s.click(); return !!s; }
+  function searchShut() { var s = document.querySelector('#search-panel') && document.getElementById('menu-search'); if (s) s.click(); return !!s; }
   // Someone moving around by keyboard gets a dark line under the search words.
   document.addEventListener('keydown', function (e) { if (e.key === 'Tab' || ((e.key === 'Enter' || e.key === ' ') && !near(e.target, 'input'))) document.documentElement.setAttribute('data-keys', ''); }, true);
   document.addEventListener('pointerdown', function () { document.documentElement.removeAttribute('data-keys'); }, true);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !near(e.target, '.qpage .bar') && searchShut()) document.getElementById('menu-search').focus(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !near(e.target, '.bar') && searchShut()) document.getElementById('menu-search').focus(); });
   document.addEventListener('click', function (e) {
-    if (near(e.target, '.qpage .bar') && !near(e.target, '#search-panel') && !near(e.target, '#menu-search')) searchShut();
-    var b = near(e.target, '.qpage .mchev');
+    if (near(e.target, '.bar') && !near(e.target, '#search-panel') && !near(e.target, '#menu-search')) searchShut();
+    var b = near(e.target, '.mchev');
     if (b) {
       var mi = b.closest('.mi'), id = mi.getAttribute('data-m'), close = b.getAttribute('aria-expanded') === 'true' && hovered !== id;
       shut(); if (close) return;
       open(mi);
       // Pressing Enter or Space on the arrow goes on to the first choice.
       if (!e.detail) panel(id).querySelector('a').focus();
-    } else if (!near(e.target, '.qpage .mpanel') || near(e.target, 'a')) shut();
+    } else if (!near(e.target, '.mpanel') || near(e.target, 'a')) shut();
   });
   if (matchMedia('(hover:hover)').matches) document.addEventListener('mouseover', function (e) {
-    var mi = near(e.target, '.qpage .mi'), now = opened();
+    var mi = near(e.target, '.mi'), now = opened();
     if (mi) {
       if (mi.contains(e.relatedTarget) || document.getElementById('search-panel')) return;
       if (now && now.id === 'sub-' + mi.getAttribute('data-m')) return clearTimeout(timer);
       later(function () { open(mi); hovered = mi.getAttribute('data-m'); }, now ? 120 : 40);
-    } else if (near(e.target, '.qpage .mpanel')) clearTimeout(timer);
-    else if (!near(e.target, '.qpage .bar')) { if (now) { if (!near(e.relatedTarget, '.qpage .bar')) return; later(shut, 300); } else clearTimeout(timer); }
+    } else if (near(e.target, '.mpanel')) clearTimeout(timer);
+    else if (!near(e.target, '.bar')) { if (now) { if (!near(e.relatedTarget, '.bar')) return; later(shut, 300); } else clearTimeout(timer); }
   });
   document.addEventListener('scroll', function (e) { if (e.target.classList && e.target.classList.contains('strip')) shut(); }, true);
-  document.addEventListener('focusout', function (e) { var bar = near(e.target, '.qpage .bar'); if (bar && e.relatedTarget && !bar.contains(e.relatedTarget)) shut(); });
-  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; var b = document.querySelector('.qpage .mchev[aria-expanded=true]'); if (b) { shut(); b.focus(); } });
+  document.addEventListener('focusout', function (e) { var bar = near(e.target, '.bar'); if (bar && e.relatedTarget && !bar.contains(e.relatedTarget)) shut(); });
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; var b = document.querySelector('.mchev[aria-expanded=true]'); if (b) { shut(); b.focus(); } });
 })();
 
 try{var k='q-first-visit',d=new Date().toDateString(),f=localStorage.getItem(k);if(!f)localStorage.setItem(k,d);else if(f!==d)document.documentElement.setAttribute('data-back','')}catch(e){}</script>
