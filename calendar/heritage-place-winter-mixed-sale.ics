@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Quarterish//Show dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:heritage-place-winter-mixed-sale-2027@quarterish.com
+DTSTAMP:20270101T205328Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270117
+SUMMARY:Heritage Place Winter Mixed Sale
+LOCATION:Oklahoma City
+DESCRIPTION:Auction of racing and breeding stock.\nSource: https://herita
+ geplace.com/2027-wmx-sale-horse-listing/\nMore shows: https://quarterish
+ .com/2027-show-dates
+URL:https://heritageplace.com/2027-wmx-sale-horse-listing/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

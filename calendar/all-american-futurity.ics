@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Quarterish//Show dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:all-american-futurity-2027@quarterish.com
+DTSTAMP:20270101T205328Z
+DTSTART;VALUE=DATE:20270906
+DTEND;VALUE=DATE:20270907
+SUMMARY:All American Futurity
+LOCATION:Grand Prairie\, Texas
+DESCRIPTION:$3 million race\, pending Texas approval.\nDates may change. 
+ Check with the organizer before you go.\nSource: https://www.raceruidoso
+ .com/info/final-agreement-signed-2027-quarter-horse-racing-triple-crown-
+ series-and-super-select-sale-dates-announced\nMore shows: https://quarte
+ rish.com/2027-show-dates
+URL:https://www.raceruidoso.com/info/final-agreement-signed-2027-quarter-
+ horse-racing-triple-crown-series-and-super-select-sale-dates-announced
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

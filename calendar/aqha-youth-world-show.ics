@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Quarterish//Show dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:aqha-youth-world-show-2027@quarterish.com
+DTSTAMP:20270101T205328Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270809
+SUMMARY:AQHA Youth World Show
+LOCATION:Oklahoma City
+DESCRIPTION:World titles for young riders.\nSource: https://www.aqha.com/
+ disciplines/showing/shows/championship-shows/youth-world\nMore shows: ht
+ tps://quarterish.com/2027-show-dates
+URL:https://www.aqha.com/disciplines/showing/shows/championship-shows/you
+ th-world
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

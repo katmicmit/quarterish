@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Quarterish//Show dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ruidoso-futurity-2027@quarterish.com
+DTSTAMP:20270101T205328Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+SUMMARY:Ruidoso Futurity
+LOCATION:Houston
+DESCRIPTION:$1 million race\, pending Texas approval.\nDates may change. 
+ Check with the organizer before you go.\nSource: https://www.stallionese
+ arch.com/headline-news/sam-houston-to-host-ruidoso-and-rainbow-futuritie
+ s-lone-star-park-gets-usd3-million-all-american-in-2027\nMore shows: htt
+ ps://quarterish.com/2027-show-dates
+URL:https://www.stallionesearch.com/headline-news/sam-houston-to-host-rui
+ doso-and-rainbow-futurities-lone-star-park-gets-usd3-million-all-america
+ n-in-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

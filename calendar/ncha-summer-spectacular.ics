@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Quarterish//Show dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ncha-summer-spectacular-2027@quarterish.com
+DTSTAMP:20270101T205328Z
+DTSTART;VALUE=DATE:20270709
+DTEND;VALUE=DATE:20270802
+SUMMARY:NCHA Summer Spectacular
+LOCATION:Fort Worth
+DESCRIPTION:Cutting\; part of the sport’s Triple Crown.\nSource: https:
+ //nchacutting.com/events/summer-spectacular\nMore shows: https://quarter
+ ish.com/2027-show-dates
+URL:https://nchacutting.com/events/summer-spectacular
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

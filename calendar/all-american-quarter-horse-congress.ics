@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Quarterish//Show dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:all-american-quarter-horse-congress-2027@quarterish.com
+DTSTAMP:20270101T205328Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20271024
+SUMMARY:All American Quarter Horse Congress
+LOCATION:Columbus\, Ohio
+DESCRIPTION:Horse show and trade show.\nSource: https://www.quarterhorsec
+ ongress.com/general-information\nMore shows: https://quarterish.com/2027
+ -show-dates
+URL:https://www.quarterhorsecongress.com/general-information
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

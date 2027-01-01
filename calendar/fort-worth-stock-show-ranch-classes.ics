@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Quarterish//Show dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fort-worth-stock-show-ranch-classes-2027@quarterish.com
+DTSTAMP:20270101T205328Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270119
+SUMMARY:Fort Worth Stock Show Ranch Classes
+LOCATION:Fort Worth
+DESCRIPTION:Ranch horse and working cow horse classes.\nSource: https://u
+ ser-68115808173.cld.bz/FWSSR-2027-Horse-Premium-List\nMore shows: https:
+ //quarterish.com/2027-show-dates
+URL:https://user-68115808173.cld.bz/FWSSR-2027-Horse-Premium-List
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

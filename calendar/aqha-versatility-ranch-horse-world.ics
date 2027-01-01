@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Quarterish//Show dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:aqha-versatility-ranch-horse-world-2027@quarterish.com
+DTSTAMP:20270101T205328Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270627
+SUMMARY:AQHA Versatility Ranch Horse World
+LOCATION:Amarillo
+DESCRIPTION:World titles in ranch work\, from cutting to trail.\nSource: 
+ https://www.aqha.com/disciplines/showing/shows/vrh-world\nMore shows: ht
+ tps://quarterish.com/2027-show-dates
+URL:https://www.aqha.com/disciplines/showing/shows/vrh-world
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

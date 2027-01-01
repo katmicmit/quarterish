@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Quarterish//Show dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:aqha-world-show-2027@quarterish.com
+DTSTAMP:20270101T205328Z
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271118
+SUMMARY:AQHA World Show
+LOCATION:Oklahoma City
+DESCRIPTION:World titles\, with the Select World for older riders.\nSourc
+ e: https://www.aqha.com/future-world-championship-show-dates\nMore shows
+ : https://quarterish.com/2027-show-dates
+URL:https://www.aqha.com/future-world-championship-show-dates
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -185,6 +185,17 @@ html{scroll-padding-top:60px}
 @media (max-width:759px){.smap{flex:1 1 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}.smap a{padding:5px 0}.smap div:last-child{grid-column:1/-1}.smap div:last-child ul{columns:2;column-gap:20px}.smap li{break-inside:avoid}.fsay{max-width:none;margin:0}.hpage footer>div{padding-bottom:76px !important}}
 .qpage footer{border-top:0 !important;background:#DDE8EA !important}.qpage footer>div{padding-top:10px !important;padding-bottom:40px !important;gap:22px 56px !important}.qpage .smap a{color:#3F4547}.qpage .fend{color:#50585A}.fside{margin-left:auto;font-size:12px}@media (max-width:1759px){.fside{display:none}}@media (max-width:759px){.qpage footer>div{padding-bottom:76px !important}}
 /* end footer */
+/* Tags on shows that are on or start tomorrow, and the small add-to-calendar box */
+.near>span:nth-child(2){display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}.stag{display:inline-block;padding:0 6px;border:1px solid #7E4523;border-radius:2px;background:#7E4523;color:#FFFFFF;font-size:11px;line-height:16px;font-weight:400;white-space:nowrap;vertical-align:1px}.stag.soon{background:#2F5661;border-color:#2F5661}.stag.maybe{background:transparent;border-color:#2F5661;color:#2F5661}
+.addcal{position:relative;justify-self:end;align-self:center}.addcal summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:28px;height:24px;color:#62564A}.addcal summary::-webkit-details-marker{display:none}.addcal summary:hover,.addcal[open] summary{color:#8A4F24}.addcal summary:focus-visible{outline:1px solid #8A4F24;outline-offset:-1px}
+.addbox{position:absolute;z-index:12;right:8px;top:100%;box-sizing:border-box;width:max-content;max-width:250px;padding:0 0 4px;border:1px solid #121212;background:#FFFFFF}.addbox span{display:block;margin-bottom:4px;padding:7px 12px 6px;border-bottom:1px solid #EAEAEA;font-size:11px;line-height:16px;letter-spacing:.06em;text-transform:uppercase;color:#666666;cursor:default}.addbox a,.sdp li .addbox a,.qpage .qshows .addbox a{display:block;padding:4px 12px;font-size:12px;line-height:18px;font-weight:400;color:#121212;text-decoration:none}.addbox a:hover,.addbox a:focus-visible,.sdp li .addbox a:hover,.sdp li .addbox a:focus-visible,.qpage .qshows .addbox a:hover,.qpage .qshows .addbox a:focus-visible{background:#FAF7F2;color:#8A4F24;text-decoration:none}.addbox a:focus-visible{outline:1px solid #8A4F24;outline-offset:-2px}
+@media (pointer:coarse),(max-width:599px){.addcal summary{width:44px;height:44px;margin:-8px -10px -8px 0}.addbox{right:6px}.addbox a,.sdp li .addbox a,.qpage .qshows .addbox a{font-size:15px;padding:10px 12px}}
+.qpage .qshows li.near{margin:0 -8px;padding-left:8px;padding-right:8px;background:#FBF8F1}.qpage .qshows .qshowadd{display:block;margin-top:2px;padding:9px 0 0;border-top:1px solid rgba(47,86,97,.22);font-size:13px;color:#7A4524}
+.qpage .qshows .qshownone{margin:6px 0 0;font-size:14px;line-height:1.5}.qpage .qshows .qshownone a{color:#7A4524;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+/* You are here, in the menu: thin and brown, never bold (Kate) */
+.qpage .mname[aria-current=page]{color:#8A4322;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#8A4322;text-underline-offset:6px}
+.qpage .qshows li,html:not([data-wide]) .qpage .qshows li{grid-template-columns:82px minmax(0,1fr) auto 18px;gap:0 8px}.qshows .addcal{margin:-3px -5px -3px 0}
+@media (max-width:640px){.qpage .qshows li,html:not([data-wide]) .qpage .qshows li{grid-template-columns:82px minmax(0,1fr) 34px;gap:0 10px}.qshows .addcal{grid-column:3;grid-row:1/3;margin:0}.qpage .qshows .qshowadd{padding:12px 0 6px;font-size:14px}}
 /* Show dates, at the top of the blue column */
 .qpage .qshows{border-bottom:1px solid rgba(47,86,97,.3);padding-bottom:10px;margin-bottom:16px}.qshowtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.qshowtop h2{margin:0;font:500 19px/1.25 Newsreader,Georgia,serif}.qpage .qshows a{color:#1E1C1A;text-decoration:none}.qpage .qshows a:hover{color:#7A4524;text-decoration:underline}.qpage .qshowtop a{font-size:13px;color:#7A4524;white-space:nowrap;padding:4px 0}
 .qshows ul{list-style:none;margin:4px 0 0;padding:0}.qshows li{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:0 12px;align-items:baseline;border-top:1px solid rgba(47,86,97,.22);padding:6px 0;font-size:14px;line-height:1.35}.qshowday{font-size:12px;font-weight:600;color:#2F5661;white-space:nowrap}.qshowcity{font-size:12.5px;color:#4A565A}.qshows li i,.qshows li b{font-size:11.5px;color:#4A565A;white-space:nowrap}.qshows li b{font-weight:600;color:#7A4524}
@@ -501,6 +512,17 @@ html{scroll-padding-top:60px}
 @media (max-width:759px){.smap{flex:1 1 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}.smap a{padding:5px 0}.smap div:last-child{grid-column:1/-1}.smap div:last-child ul{columns:2;column-gap:20px}.smap li{break-inside:avoid}.fsay{max-width:none;margin:0}.hpage footer>div{padding-bottom:76px !important}}
 .qpage footer{border-top:0 !important;background:#DDE8EA !important}.qpage footer>div{padding-top:10px !important;padding-bottom:40px !important;gap:22px 56px !important}.qpage .smap a{color:#3F4547}.qpage .fend{color:#50585A}.fside{margin-left:auto;font-size:12px}@media (max-width:1759px){.fside{display:none}}@media (max-width:759px){.qpage footer>div{padding-bottom:76px !important}}
 /* end footer */
+/* Tags on shows that are on or start tomorrow, and the small add-to-calendar box */
+.near>span:nth-child(2){display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}.stag{display:inline-block;padding:0 6px;border:1px solid #7E4523;border-radius:2px;background:#7E4523;color:#FFFFFF;font-size:11px;line-height:16px;font-weight:400;white-space:nowrap;vertical-align:1px}.stag.soon{background:#2F5661;border-color:#2F5661}.stag.maybe{background:transparent;border-color:#2F5661;color:#2F5661}
+.addcal{position:relative;justify-self:end;align-self:center}.addcal summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:28px;height:24px;color:#62564A}.addcal summary::-webkit-details-marker{display:none}.addcal summary:hover,.addcal[open] summary{color:#8A4F24}.addcal summary:focus-visible{outline:1px solid #8A4F24;outline-offset:-1px}
+.addbox{position:absolute;z-index:12;right:8px;top:100%;box-sizing:border-box;width:max-content;max-width:250px;padding:0 0 4px;border:1px solid #121212;background:#FFFFFF}.addbox span{display:block;margin-bottom:4px;padding:7px 12px 6px;border-bottom:1px solid #EAEAEA;font-size:11px;line-height:16px;letter-spacing:.06em;text-transform:uppercase;color:#666666;cursor:default}.addbox a,.sdp li .addbox a,.qpage .qshows .addbox a{display:block;padding:4px 12px;font-size:12px;line-height:18px;font-weight:400;color:#121212;text-decoration:none}.addbox a:hover,.addbox a:focus-visible,.sdp li .addbox a:hover,.sdp li .addbox a:focus-visible,.qpage .qshows .addbox a:hover,.qpage .qshows .addbox a:focus-visible{background:#FAF7F2;color:#8A4F24;text-decoration:none}.addbox a:focus-visible{outline:1px solid #8A4F24;outline-offset:-2px}
+@media (pointer:coarse),(max-width:599px){.addcal summary{width:44px;height:44px;margin:-8px -10px -8px 0}.addbox{right:6px}.addbox a,.sdp li .addbox a,.qpage .qshows .addbox a{font-size:15px;padding:10px 12px}}
+.qpage .qshows li.near{margin:0 -8px;padding-left:8px;padding-right:8px;background:#FBF8F1}.qpage .qshows .qshowadd{display:block;margin-top:2px;padding:9px 0 0;border-top:1px solid rgba(47,86,97,.22);font-size:13px;color:#7A4524}
+.qpage .qshows .qshownone{margin:6px 0 0;font-size:14px;line-height:1.5}.qpage .qshows .qshownone a{color:#7A4524;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+/* You are here, in the menu: thin and brown, never bold (Kate) */
+.qpage .mname[aria-current=page]{color:#8A4322;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#8A4322;text-underline-offset:6px}
+.qpage .qshows li,html:not([data-wide]) .qpage .qshows li{grid-template-columns:82px minmax(0,1fr) auto 18px;gap:0 8px}.qshows .addcal{margin:-3px -5px -3px 0}
+@media (max-width:640px){.qpage .qshows li,html:not([data-wide]) .qpage .qshows li{grid-template-columns:82px minmax(0,1fr) 34px;gap:0 10px}.qshows .addcal{grid-column:3;grid-row:1/3;margin:0}.qpage .qshows .qshowadd{padding:12px 0 6px;font-size:14px}}
 /* Show dates, at the top of the blue column */
 .qpage .qshows{border-bottom:1px solid rgba(47,86,97,.3);padding-bottom:10px;margin-bottom:16px}.qshowtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.qshowtop h2{margin:0;font:500 19px/1.25 Newsreader,Georgia,serif}.qpage .qshows a{color:#1E1C1A;text-decoration:none}.qpage .qshows a:hover{color:#7A4524;text-decoration:underline}.qpage .qshowtop a{font-size:13px;color:#7A4524;white-space:nowrap;padding:4px 0}
 .qshows ul{list-style:none;margin:4px 0 0;padding:0}.qshows li{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:0 12px;align-items:baseline;border-top:1px solid rgba(47,86,97,.22);padding:6px 0;font-size:14px;line-height:1.35}.qshowday{font-size:12px;font-weight:600;color:#2F5661;white-space:nowrap}.qshowcity{font-size:12.5px;color:#4A565A}.qshows li i,.qshows li b{font-size:11.5px;color:#4A565A;white-space:nowrap}.qshows li b{font-weight:600;color:#7A4524}
@@ -1348,7 +1370,12 @@ html[data-back] .qwhat{display:none}
 <div class="qside qblue" style="min-width: 0">
 <sc-if value="{{ q.anyShow }}" hint-placeholder-val="{{ true }}"><section id="q-shows" class="qshows" aria-labelledby="q-shows-title">
 <div class="qshowtop"><h2 id="q-shows-title">Show dates</h2><a href="https://quarterish.com/2027-show-dates">All 2027 dates ›</a></div>
-<ul><sc-for list="{{ q.shows }}" as="x" hint-placeholder-count="5"><li><span class="qshowday">{{ x.days }}</span><span><a href="{{ x.url }}" target="_blank" rel="noopener">{{ x.name }}</a><sc-if value="{{ x.on }}" hint-placeholder-val="{{ false }}"> <b>On now</b></sc-if><sc-if value="{{ x.may }}" hint-placeholder-val="{{ false }}"> <i>dates may change</i></sc-if></span><span class="qshowcity">{{ x.city }}</span></li></sc-for></ul>
+<ul><sc-for list="{{ q.shows }}" as="x" hint-placeholder-count="5"><li class="{{ x.row }}"><span class="qshowday">{{ x.days }}</span><span><a href="{{ x.url }}" target="_blank" rel="noopener">{{ x.name }}</a><sc-if value="{{ x.tag }}" hint-placeholder-val="{{ false }}"> <span class="stag {{ x.tone }}">{{ x.tag }}</span></sc-if><sc-if value="{{ x.may }}" hint-placeholder-val="{{ false }}"> <i>dates may change</i></sc-if></span><span class="qshowcity">{{ x.city }}</span><sc-if value="{{ x.soon }}" hint-placeholder-val="{{ false }}"><details class="addcal"><summary aria-label="{{ x.addLabel }}" title="Add to calendar"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M2 3.5h12v10.5H2zM2 6.5h12M5 1.8v3M11 1.8v3M8 8.3v4M6 10.3h4"/></svg></summary><div class="addbox"><span aria-hidden="true">Add to calendar</span><a href="{{ x.google }}" target="_blank" rel="noopener">Google Calendar</a><a href="{{ x.ics }}">Apple or Outlook</a></div></details></sc-if></li></sc-for></ul>
+<a class="qshowadd" href="https://quarterish.com/2027-show-dates">Add shows to your calendar →</a>
+</section></sc-if>
+<sc-if value="{{ q.noShow }}" hint-placeholder-val="{{ false }}"><section id="q-shows" class="qshows" aria-labelledby="q-shows-title">
+<div class="qshowtop"><h2 id="q-shows-title">Show dates</h2></div>
+<p class="qshownone">That’s a wrap on the 2027 shows. The 2028 dates are coming soon. Until then, catch up on <a href="https://quarterish.com/shows">show news</a>.</p>
 </section></sc-if>
 <sc-for list="{{ q.beside }}" as="t" hint-placeholder-count="1"><article class="qstory" id="{{ t.anchor }}">
 <div class="qwhen"><sc-if value="{{ t.fresh }}" hint-placeholder-val="{{ false }}"><b class="qnew">{{ t.fresh }}</b><span class="qdot"> · </span></sc-if><b>{{ t.name }}</b> · {{ t.when }}</div>
@@ -1917,6 +1944,44 @@ const SHOWS = [
 { from: '2027-11-15', to: '2027-12-11', name: 'NCHA Futurity', what: 'Cutting for 3-year-olds', city: 'Fort Worth', big: true, may: true, url: 'https://www.nchacutting.com/shows/futurity' },
 { from: '2027-11-22', to: '2027-12-04', name: 'NRHA Futurity', what: 'Reining for 3-year-olds', city: 'Oklahoma City', big: true, url: 'https://nrhafuturity.com/' }
 ];
+// The alert line under the menu. Only `big` shows. It appears six days before a show starts, stays through its third day,
+// then comes back for the last two days. At most two shows at a time, the ones whose first or last day is nearest.
+const ALERT = { before: 6, opening: 3, closing: 2, most: 2 };
+const showAlerts = (shows, today) => {
+  const gap = (a, b) => Math.round((Date.parse(b + 'T12:00Z') - Date.parse(a + 'T12:00Z')) / 864e5);
+  const say = (t, o) => new Date(t + 'T12:00').toLocaleDateString('en-US', o);
+  const weekday = (t) => say(t, { weekday: 'long' }), date = (t) => say(t, { month: 'long', day: 'numeric' });
+  return shows.filter((x) => x.big).map((x) => {
+    const start = gap(today, x.from), end = gap(today, x.to);
+    if (end < 0 || start > ALERT.before || (-start >= ALERT.opening && end >= ALERT.closing)) return null;
+    const near = start === 0 ? 'today' : start === 1 ? 'tomorrow' : weekday(x.from);
+    let word, rest = '';
+    if (x.may) { word = start >= 0 ? 'Expected ' + near : 'Expected through ' + date(x.to); rest = x.from === x.to ? 'date may change' : 'dates may change'; }
+    else if (start >= 0) word = 'Starts ' + near;
+    else { word = end === 0 ? 'Last day' : end === 1 ? 'Ends tomorrow' : 'On now'; if (end > 1) rest = 'through ' + date(x.to); }
+    return { word, name: x.name, city: x.city, rest, near: start >= 0 ? start : Math.min(-start, end), from: x.from,
+      url: './2027-show-dates#' + x.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') };
+  }).filter(Boolean).sort((a, b) => a.near - b.near).slice(0, ALERT.most).sort((a, b) => (a.from < b.from ? -1 : 1));
+};
+// The tag inside the Show dates box and on the full list: any show that is on, or starts tomorrow.
+const showTag = (x, today) => {
+  const next = new Date(Date.parse(today + 'T12:00Z') + 864e5).toISOString().slice(0, 10);
+  if (x.from === next) return x.may ? { tag: 'Expected tomorrow', tone: 'maybe' } : { tag: 'Starts tomorrow', tone: 'soon' };
+  if (x.from <= today && x.to >= today) return x.may ? { tag: 'Expected now', tone: 'maybe' } : { tag: 'On now', tone: 'on' };
+  return { tag: '', tone: '' };
+};
+// Add to calendar: a Google Calendar link and an .ics file (Apple, Outlook). An all-day event ends the day after its last day.
+const calSlug = (x) => x.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const calDay = (t, add) => new Date(Date.parse(t + 'T12:00Z') + add * 864e5).toISOString().slice(0, 10).replace(/-/g, '');
+const calNotes = (x) => [x.what + '.', x.may ? 'Dates may change. Check with the organizer before you go.' : '', 'Source: ' + x.url, 'More shows: https://quarterish.com/2027-show-dates'].filter(Boolean).join('\n');
+const googleCal = (x) => 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(x.name) + '&dates=' + calDay(x.from, 0) + '/' + calDay(x.to, 1) + '&details=' + encodeURIComponent(calNotes(x)) + '&location=' + encodeURIComponent(x.city);
+const icsFile = (x, stamp) => {
+  const esc = (t) => t.replace(/[\\;,]/g, '\\$&').replace(/\n/g, '\\n');
+  // Lines longer than 75 bytes carry on in the next line, after a space.
+  const fold = (l) => { const out = []; let now = '', n = 0; for (const c of l) { const b = new TextEncoder().encode(c).length; if (n + b > 73) { out.push(now); now = ' '; n = 1; } now += c; n += b; } return out.concat(now).join('\r\n'); };
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Quarterish//Show dates//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', 'UID:' + calSlug(x) + '-' + x.from.slice(0, 4) + '@quarterish.com', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + calDay(x.from, 0), 'DTEND;VALUE=DATE:' + calDay(x.to, 1),
+    'SUMMARY:' + esc(x.name), 'LOCATION:' + esc(x.city), 'DESCRIPTION:' + esc(calNotes(x)), 'URL:' + x.url, 'TRANSP:TRANSPARENT', 'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
+};
 const NEWS = [
 { title: 'Competitive riding', items: [
 { updated: '2026-12-27', when: 'Dec 2026 · Cutting', num: ['226', "Harleyy Quinnn's winning score at the NCHA Open Futurity"], name: 'Harleyy Quinnn', head: "Harleyy Quinnn Wins the NCHA Open Futurity", text: 'The red roan filly scored 226, ridden by Michael Cooper. Her sire is Stevie Rey Von. She is registered with the American Paint Horse Association as RVR Harleyy Quinnn.', source: 'Western Bloodstock', url: 'https://westernbloodstock.com/western-bloodstock-sale-graduates-sweep-the-2026-ncha-open-futurity-claiming-100000-in-sale-incentive-payouts/', page: 'https://quarterish.com/2026-ncha-futurity-results' },
@@ -2496,7 +2561,8 @@ to: Object.fromEntries(['about', 'newsletter', 'numbers'].map((id) => [id, hrefO
 // The build stops if this isn't empty.
 unfiled: pool.filter((t) => !t.world && !t.beyond && !cats.some((c) => c.every.includes(t))).map((t) => t.name).join(', '),
 banner: { src: './quarterish-banner.jpg?v=2', at: '100% 50%', alt: 'Dark brown horses in a misty golden field under a soft blue sky', say: 'Horses in the mist.', by: 'Joseph Daniel', url: 'https://unsplash.com/photos/three-people-riding-horses-on-brown-field-during-daytime-7FprFl6VIu8' },
-shows: SHOWS.filter((x) => x.to >= showDay).slice(0, 5).map((x) => ({ ...x, days: showSpan(x), on: x.from <= showDay, may: !!x.may })), anyShow: SHOWS.some((x) => x.to >= showDay),
+noShow: !SHOWS.some((x) => x.to >= showDay), alerts: showAlerts(SHOWS, showDay), anyAlert: showAlerts(SHOWS, showDay).length > 0,
+shows: SHOWS.filter((x) => x.to >= showDay).slice(0, 5).map((x) => ({ ...x, days: showSpan(x), ...showTag(x, showDay), row: showTag(x, showDay).tag ? 'near' : '', may: !!x.may, google: googleCal(x), ics: './calendar/' + calSlug(x) + '.ics', soon: x.from <= new Date(Date.parse(showDay + 'T12:00Z') + ALERT.before * 864e5).toISOString().slice(0, 10), addLabel: 'Add ' + x.name + ' to your calendar' })), anyShow: SHOWS.some((x) => x.to >= showDay),
 lead, side: others.slice(0, half),
 nums: NEWS.flatMap((g) => g.items).filter((n) => n.num).slice(0, 4).map((n, i) => ({ big: n.num[0], what: n.num[1], url: n.url, bg: ['#F2CC72', '#D5E0D0', '#F1D3BB', '#E3DCEB'][i] })),
 ranches: updates.filter((u, i) => !UPDATES[i].site).slice(0, 6),

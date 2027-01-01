@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Quarterish//Show dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:all-american-super-select-sale-2027@quarterish.com
+DTSTAMP:20270101T205328Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270905
+SUMMARY:All American Super Select Sale
+LOCATION:Grand Prairie\, Texas
+DESCRIPTION:Racing sale\, held the weekend of the All American Futurity.\
+ nSource: https://www.stallionesearch.com/headline-news/sam-houston-to-ho
+ st-ruidoso-and-rainbow-futurities-lone-star-park-gets-usd3-million-all-a
+ merican-in-2027\nMore shows: https://quarterish.com/2027-show-dates
+URL:https://www.stallionesearch.com/headline-news/sam-houston-to-host-rui
+ doso-and-rainbow-futurities-lone-star-park-gets-usd3-million-all-america
+ n-in-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

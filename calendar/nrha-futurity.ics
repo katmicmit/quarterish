@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Quarterish//Show dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:nrha-futurity-2027@quarterish.com
+DTSTAMP:20270101T205328Z
+DTSTART;VALUE=DATE:20271122
+DTEND;VALUE=DATE:20271205
+SUMMARY:NRHA Futurity
+LOCATION:Oklahoma City
+DESCRIPTION:Reining for 3-year-olds.\nSource: https://nrhafuturity.com/\n
+ More shows: https://quarterish.com/2027-show-dates
+URL:https://nrhafuturity.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

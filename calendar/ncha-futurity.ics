@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Quarterish//Show dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ncha-futurity-2027@quarterish.com
+DTSTAMP:20270101T205328Z
+DTSTART;VALUE=DATE:20271115
+DTEND;VALUE=DATE:20271212
+SUMMARY:NCHA Futurity
+LOCATION:Fort Worth
+DESCRIPTION:Cutting for 3-year-olds.\nDates may change. Check with the or
+ ganizer before you go.\nSource: https://www.nchacutting.com/shows/futuri
+ ty\nMore shows: https://quarterish.com/2027-show-dates
+URL:https://www.nchacutting.com/shows/futurity
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

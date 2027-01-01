@@ -27,7 +27,7 @@
 
 // "What's an aggregator?" on Quarterish: a tap elsewhere, a tap on its link, or Escape closes it.
 (function () {
-  var shut = function (keep) { document.querySelectorAll('details.qwhat[open]').forEach(function (d) { if (d !== keep) d.open = false; }); };
-  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('details.qwhat a'); shut(a ? null : e.target.closest && e.target.closest('details.qwhat')); });
-  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; var d = document.querySelector('details.qwhat[open]'); if (d) { shut(); d.querySelector('summary').focus(); } });
+  var shut = function (keep) { document.querySelectorAll('details.qwhat[open], details.addcal[open]').forEach(function (d) { if (d !== keep) d.open = false; }); };
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('details.qwhat a, details.addcal a'); shut(a ? null : e.target.closest && e.target.closest('details.qwhat, details.addcal')); });
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; var d = document.querySelector('details.qwhat[open], details.addcal[open]'); if (d) { shut(); d.querySelector('summary').focus(); } });
 })();

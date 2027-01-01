@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Quarterish//Show dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:nrcha-celebration-of-champions-2027@quarterish.com
+DTSTAMP:20270101T205328Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270228
+SUMMARY:NRCHA Celebration of Champions
+LOCATION:Fort Worth
+DESCRIPTION:Cow horse\; World’s Greatest Horseman on February 27.\nSour
+ ce: https://www.nrcha.com/events/celebration-of-champions\nMore shows: h
+ ttps://quarterish.com/2027-show-dates
+URL:https://www.nrcha.com/events/celebration-of-champions
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
