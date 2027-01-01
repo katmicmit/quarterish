@@ -91,7 +91,7 @@ try{var k='q-first-visit',d=new Date().toDateString(),f=localStorage.getItem(k);
 })();
 </script>
 <script>// New Year on Quarterish: a border of space-age stars around The Big Reads of 2026, a button that sets how lively they are, and at midnight in New York
-// a greeting with fireworks, once per visit. The greeting clears itself a day later. To remove it all, delete names/newyear.js and run off.py on the design file.
+// a greeting with fireworks, once per visit. The party ends for good at midnight in New York as January 1 turns to January 2, on open pages too (Kate). To remove it all, delete names/newyear.js and run off.py on the design file.
 (function () {
   var start = window.NY_AT || Date.UTC(2027, 0, 1, 5), end = start + 864e5, root = document.documentElement, due = false, timer, party = 0;
   var GOLD = ['#E3B23C', '#D9A531', '#C98F1F'], SLATE = '#2F5661', PALE = '#8FB3BA';
@@ -99,13 +99,14 @@ try{var k='q-first-visit',d=new Date().toDateString(),f=localStorage.getItem(k);
   // The show plays once a visit: SHOW seconds after the stars first come into view, everything fades so people can read. Tapping the button gives it a fresh SHOW seconds.
   // Later pages in the same visit open without it, in their everyday spacing.
   var SHOW = 10, over = !!keep('ny-seen'), bye;
-  if (over) { root.setAttribute('data-nyoff', ''); return; }
+  if (over || Date.now() >= end) { root.setAttribute('data-nyoff', ''); return; }
   function curtain() {
     clearTimeout(bye);
-    bye = setTimeout(function () {
-      keep('ny-seen', '1'); over = true; root.setAttribute('data-nyfade', '');
-      document.querySelectorAll('.nyconfetti').forEach(function (c) { c.remove(); });
-    }, SHOW * 1000);
+    bye = setTimeout(goodnight, SHOW * 1000);
+  }
+  function goodnight() {
+    keep('ny-seen', '1'); over = true; root.setAttribute('data-nyfade', '');
+    document.querySelectorAll('.nyconfetti').forEach(function (c) { c.remove(); });
   }
   // 0 Designated Driver (still), 1 First Drink, 2 Second Drink, 3 Midnight Toast.
   var drink = keep('ny-drink');
@@ -228,6 +229,7 @@ try{var k='q-first-visit',d=new Date().toDateString(),f=localStorage.getItem(k);
   function check() {
     clearTimeout(timer);
     if (over) return;
+    if (Date.now() >= end) return goodnight();
     var now = Date.now(), on = now >= start && now < end;
     if (on !== root.hasAttribute('data-ny')) { root.toggleAttribute('data-ny', on); dirty = true; }
     if (on && !keep('ny27')) { keep('ny27', '1'); due = true; }
