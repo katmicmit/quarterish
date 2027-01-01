@@ -39,6 +39,8 @@ const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
     return root.innerHTML;
   });
   if (copy.includes('{{')) throw new Error('The page did not finish loading.');
+  const unfiled = (copy.match(/data-unfiled="([^"]+)"/) || [])[1];
+  if (unfiled) throw new Error('These stories have no category yet. Add each name to CATS in the design file: ' + unfiled);
   const swap = "<script>new MutationObserver(function(m,o){if(document.querySelector('#dc-root h1')){document.getElementById('plain').remove();o.disconnect()}}).observe(document.body,{childList:true,subtree:true})</script>";
   const html = fs.readFileSync(file, 'utf8');
   if (html.split('<body>\n').length !== 2) throw new Error('Unexpected page layout.');
