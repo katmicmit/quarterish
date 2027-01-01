@@ -1,12 +1,14 @@
 {
   "broken": [
-    "https://supersires.org/stallion-service-sale/"
+    "https://www.suncircuit.com/",
+    "https://supersires.org/stallion-service-sale/",
+    "https://supersires.org/stallion/outlaw-enterprise/"
   ],
   "unsafe": [],
   "down": {
-    "https://www.suncircuit.com/": 1,
+    "https://www.suncircuit.com/": 2,
     "https://supersires.org/stallion-service-sale/": 2,
-    "https://supersires.org/stallion/outlaw-enterprise/": 1
+    "https://supersires.org/stallion/outlaw-enterprise/": 2
   },
   "safety": {
     "on": "2027-01-01",
