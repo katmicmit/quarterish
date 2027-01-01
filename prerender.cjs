@@ -47,5 +47,12 @@ const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
   fs.writeFileSync(file, html.replace('<body>\n', () => '<body>\n<div id="plain">' + copy + '</div>\n' + swap + '\n'));
   console.log(file + ': added a plain copy, ' + copy.length + ' characters');
   }));
+  // Each script's address carries a short code made from its contents, so browsers fetch the new one right after a publish and never mix it with an old page.
+  const code = (f) => require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, f))).digest('hex').slice(0, 8);
+  for (const file of fs.readdirSync(__dirname).filter((f) => f.endsWith('.html'))) {
+    const page = fs.readFileSync(path.join(__dirname, file), 'utf8');
+    const stamped = page.replace(/(<script [^>]*src="\.\/)([\w-]+\.js)(?:\?v=\w+)?"/g, (m, a, f) => a + f + '?v=' + code(f) + '"');
+    if (stamped !== page) fs.writeFileSync(path.join(__dirname, file), stamped);
+  }
   await browser.close(); server.close();
 })().catch((e) => { console.error(e); process.exit(1); });
