@@ -23,7 +23,7 @@ const hostsOf = (u) => [...new Set([hostOf(u), ends[u]].filter(Boolean))];
 
 const visit = async (u) => {
   try {
-    const r = await fetch(target(u), { redirect: 'follow', signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; link-check)' } });
+    const r = await fetch(target(u), { redirect: 'follow', signal: AbortSignal.timeout(40000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; link-check)' } });
     await r.body?.cancel();
     if (target(u) === u) ends[u] = hostOf(r.url);
     if (r.status === 404 || r.status === 410 || (target(u) !== u && r.status === 400)) return 'gone';
@@ -31,11 +31,13 @@ const visit = async (u) => {
   } catch { return 'down'; }
 };
 
+// A second check on the same day doesn't count as a second day.
+const again = old.safety?.on === new Date().toISOString().slice(0, 10);
 const broken = [], down = {};
 for (const u of urls) {
   let state = await visit(u);
   if (state !== 'ok') { await wait(Number(process.env.RETRY_MS ?? 5000)); state = await visit(u); }
-  if (state === 'down') down[u] = (old.down?.[u] || 0) + 1;
+  if (state === 'down') down[u] = old.down?.[u] ? old.down[u] + (again ? 0 : 1) : 1;
   if (state === 'gone' || down[u] >= 2) broken.push(u);
   console.log(state.padEnd(5), u);
 }
