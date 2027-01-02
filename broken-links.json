@@ -1,18 +1,18 @@
 {
-  "broken": [],
+  "broken": [
+    "https://www.suncircuit.com/"
+  ],
   "unsafe": [],
   "down": {
-    "https://www.suncircuit.com/": 1,
-    "https://supersires.org/stallion-service-sale/": 1,
-    "https://supersires.org/stallion/outlaw-enterprise/": 1
+    "https://www.suncircuit.com/": 2
   },
   "safety": {
-    "on": "2027-01-01",
+    "on": "2027-01-02",
     "services": {
       "Quad9": "working",
       "Cloudflare": "working"
     },
-    "sites": 81,
+    "sites": 83,
     "flagged": {},
     "notChecked": []
   },
