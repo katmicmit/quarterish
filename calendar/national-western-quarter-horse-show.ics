@@ -5,18 +5,18 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:national-western-quarter-horse-show-2027@quarterish.com
-DTSTAMP:20270101T205328Z
+DTSTAMP:20270102T195443Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270114
 SUMMARY:National Western Quarter Horse Show
 LOCATION:Denver
 DESCRIPTION:Roping\, ranch riding and barrels at Denver’s stock show.\n
  Dates may change. Check with the organizer before you go.\nSource: https
- ://nationalwestern.com/wp-content/uploads/2026/09/2027-NWSS-Horse-Show-S
- chedule-Class-List.pdf\nMore shows: https://quarterish.com/2027-show-dat
- es
-URL:https://nationalwestern.com/wp-content/uploads/2026/09/2027-NWSS-Hors
- e-Show-Schedule-Class-List.pdf
+ ://nationalwestern.com/wp-content/uploads/2026/12/2027-NWSS-Horse-Show-S
+ chedule-Class-List_AQHA-APHA.pdf\nMore shows: https://quarterish.com/202
+ 7-show-dates
+URL:https://nationalwestern.com/wp-content/uploads/2026/12/2027-NWSS-Hors
+ e-Show-Schedule-Class-List_AQHA-APHA.pdf
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
